@@ -9,7 +9,7 @@
   <style>
 :root {
   --bg-deep: #070b14;
-  --glass: rgba(20, 29, 48, 0.76);
+  --glass: rgba(20, 29, 48, 0.78);
   --glass-border: rgba(255, 255, 255, 0.12);
   --text: #f8fafc;
   --muted: #8b9bb8;
@@ -59,12 +59,7 @@ body::before {
   z-index: 0;
 }
 
-#fx-canvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-}
+#fx-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
 
 #app {
   position: relative;
@@ -110,21 +105,10 @@ body::before {
 
 .lvl-box { display: flex; flex-direction: column; gap: 2px; }
 .lvl-text { font-size: 10.5px; font-weight: 800; color: #e2e8f0; }
-.xp-track {
-  width: 48px;
-  height: 4px;
-  border-radius: 99px;
-  background: rgba(255,255,255,0.12);
-  overflow: hidden;
-}
-.xp-fill {
-  height: 100%;
-  width: 20%;
-  background: linear-gradient(90deg, #38bdf8, #a855f7);
-  transition: width 0.3s ease;
-}
+.xp-track { width: 46px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.xp-fill { height: 100%; width: 20%; background: linear-gradient(90deg, #38bdf8, #a855f7); transition: width 0.3s ease; }
 
-.hud-right { display: flex; align-items: center; gap: 6px; }
+.hud-right { display: flex; align-items: center; gap: 5px; }
 
 .curr-pill {
   display: flex;
@@ -132,7 +116,7 @@ body::before {
   gap: 4px;
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 800;
@@ -140,8 +124,8 @@ body::before {
 }
 
 .admin-gear-btn {
-  width: 32px;
-  height: 32px;
+  width: 31px;
+  height: 31px;
   border-radius: 50%;
   border: 1px solid var(--glass-border);
   background: var(--glass);
@@ -149,24 +133,18 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
 }
 
 /* ==================== VIEWS ==================== */
-.view {
-  flex: 1;
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-  position: relative;
-}
+.view { flex: 1; display: none; flex-direction: column; overflow: hidden; position: relative; }
 .view.active { display: flex; }
 
 .series-strip {
   display: flex;
   gap: 8px;
-  padding: 6px 14px 4px;
+  padding: 5px 14px 4px;
   overflow-x: auto;
   scrollbar-width: none;
   z-index: 15;
@@ -190,6 +168,49 @@ body::before {
   border-color: var(--gold);
   color: #fff;
   box-shadow: 0 0 16px rgba(251, 191, 36, 0.25);
+}
+
+/* ==================== STAMINA BAR (TCG POCKET STYLE) ==================== */
+.stamina-bar-wrap {
+  margin: 2px 14px 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 15;
+  backdrop-filter: blur(8px);
+}
+.stamina-left { display: flex; align-items: center; gap: 8px; flex: 1; }
+.stamina-pips { display: flex; gap: 4px; }
+.stamina-pip {
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.12);
+  overflow: hidden;
+  position: relative;
+}
+.stamina-pip-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #fde047);
+  transition: width 0.3s ease;
+}
+.stamina-text { font-size: 11px; font-weight: 800; color: #cbd5e1; }
+.btn-speedup {
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 /* ==================== 3D PACK STAGE ==================== */
@@ -235,10 +256,7 @@ body::before {
   transition: opacity 0.25s ease;
   animation: floatHint 2.2s ease-in-out infinite;
 }
-@keyframes floatHint {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
+@keyframes floatHint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
 #pack-3d-canvas {
   width: 100%;
@@ -247,17 +265,6 @@ body::before {
   z-index: 6;
   display: block;
   touch-action: none;
-}
-
-.sub-tip {
-  position: absolute;
-  bottom: 74px;
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(148, 163, 184, 0.8);
-  pointer-events: none;
-  z-index: 12;
-  transition: opacity 0.25s ease;
 }
 
 .pack-footer {
@@ -294,7 +301,7 @@ body::before {
   box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
 }
 
-/* ==================== 2-SIDED 3D CARD FLIP & HOLO ==================== */
+/* ==================== LIVE 8-CARD STACK (TCG POCKET FLICK) ==================== */
 .reveal-layer {
   position: absolute;
   inset: 0;
@@ -304,8 +311,8 @@ body::before {
   justify-content: space-between;
   padding: 6px 16px 14px;
   z-index: 30;
-  background: radial-gradient(circle at 50% 45%, rgba(15,23,42,0.58), rgba(6,9,17,0.94));
-  backdrop-filter: blur(7px);
+  background: radial-gradient(circle at 50% 45%, rgba(15,23,42,0.62), rgba(6,9,17,0.95));
+  backdrop-filter: blur(8px);
 }
 .reveal-layer.active { display: flex; }
 
@@ -334,13 +341,49 @@ body::before {
   cursor: pointer;
 }
 
-.card-stage {
+.stack-stage {
   flex: 1;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 1200px;
   touch-action: none;
+  position: relative;
+}
+
+.card-stack {
+  width: 266px;
+  height: 378px;
+  position: relative;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.stack-card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  touch-action: none;
+  will-change: transform;
+}
+.stack-card.dragging {
+  transition: none;
+}
+.stack-card.fly-out {
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Glowing bottom/side edge peek for cards underneath in the stack! */
+.stack-card.peek-super .card-face {
+  box-shadow: 0 6px 24px rgba(251, 191, 36, 0.75), 0 0 0 2px #fbbf24;
+}
+.stack-card.peek-ultra .card-face {
+  box-shadow: 0 8px 34px rgba(232, 121, 249, 0.95), 0 0 0 2.5px #f0abfc;
 }
 
 .card-3d {
@@ -353,12 +396,8 @@ body::before {
   cursor: pointer;
   touch-action: none;
 }
-.card-3d.tilting {
-  transition: none;
-}
-.card-3d.flipped-back {
-  transform: rotateY(180deg);
-}
+.card-3d.tilting { transition: none; }
+.card-3d.flipped-back { transform: rotateY(180deg); }
 
 .card-side {
   position: absolute;
@@ -369,13 +408,37 @@ body::before {
   overflow: hidden;
 }
 
-/* Fix iOS WebKit Z-fighting between front and back faces */
 .card-face {
   transform: rotateY(0deg) translateZ(2px);
   -webkit-transform: rotateY(0deg) translateZ(2px);
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #1b243b, #0c1220);
+  border: 3.5px solid var(--common);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.72);
+}
+.card-face.full-scan { padding: 0; background: #000; }
+.card-face.full-scan .scan-full-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-face.full-scan .scan-overlay-bar {
+  position: absolute; top: 8px; left: 8px; right: 8px;
+  display: flex; justify-content: space-between; z-index: 7;
 }
 
-/* CARD BACK (Inspired by iconic yellow shell-pattern card back!) */
+.card-face.rarity-rare {
+  border-color: var(--rare);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.5), 0 20px 42px rgba(0,0,0,0.75);
+}
+.card-face.rarity-super {
+  border-color: var(--super);
+  box-shadow: 0 0 32px rgba(251, 191, 36, 0.65), 0 20px 42px rgba(0,0,0,0.75);
+}
+.card-face.rarity-ultra {
+  border-color: var(--ultra);
+  box-shadow: 0 0 44px rgba(232, 121, 249, 0.85), 0 20px 42px rgba(0,0,0,0.8);
+}
+
+/* Card Back for Album 3D Inspector */
 .card-back {
   transform: rotateY(180deg) translateZ(2px);
   -webkit-transform: rotateY(180deg) translateZ(2px);
@@ -387,153 +450,44 @@ body::before {
   border: 4px solid #facc15;
   box-shadow: 0 22px 48px rgba(0,0,0,0.8);
 }
-
 .back-mutants {
   background:
-    radial-gradient(circle at 25% 25%, rgba(255,255,255,0.22) 0 18px, transparent 19px),
-    radial-gradient(circle at 75% 75%, rgba(234, 88, 12, 0.25) 0 22px, transparent 23px),
-    repeating-linear-gradient(60deg, rgba(217, 119, 6, 0.26) 0 2px, transparent 2px 28px),
-    repeating-linear-gradient(-60deg, rgba(217, 119, 6, 0.26) 0 2px, transparent 2px 28px),
+    repeating-linear-gradient(60deg, rgba(217, 119, 6, 0.28) 0 2px, transparent 2px 28px),
+    repeating-linear-gradient(-60deg, rgba(217, 119, 6, 0.28) 0 2px, transparent 2px 28px),
     linear-gradient(160deg, #fde047 0%, #f59e0b 100%);
   border-color: #fef08a;
 }
 .back-arachnid {
-  background:
-    repeating-radial-gradient(circle at 50% 42%, transparent 0 18px, rgba(0,0,0,0.25) 18px 20px),
-    linear-gradient(160deg, #dc2626 0%, #1e3a8a 100%);
+  background: repeating-radial-gradient(circle at 50% 42%, transparent 0 18px, rgba(0,0,0,0.25) 18px 20px), linear-gradient(160deg, #dc2626 0%, #1e3a8a 100%);
   border-color: #60a5fa;
 }
 .back-turbo {
-  background:
-    repeating-conic-gradient(rgba(255,255,255,0.08) 0% 25%, transparent 0% 50%) 0 0 / 24px 24px,
-    linear-gradient(160deg, #ea580c 0%, #0f172a 100%);
+  background: repeating-conic-gradient(rgba(255,255,255,0.08) 0% 25%, transparent 0% 50%) 0 0 / 24px 24px, linear-gradient(160deg, #ea580c 0%, #0f172a 100%);
   border-color: #fb923c;
 }
 .back-mechs {
-  background:
-    repeating-linear-gradient(90deg, rgba(56,189,248,0.14) 0 2px, transparent 2px 24px),
-    linear-gradient(160deg, #0284c7 0%, #0f172a 100%);
+  background: repeating-linear-gradient(90deg, rgba(56,189,248,0.14) 0 2px, transparent 2px 24px), linear-gradient(160deg, #0284c7 0%, #0f172a 100%);
   border-color: #38bdf8;
 }
-
-.back-emblem {
-  font-size: 92px;
-  filter: drop-shadow(0 10px 16px rgba(0,0,0,0.55));
-  margin-top: 18px;
-}
-
+.back-emblem { font-size: 92px; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.55)); margin-top: 18px; }
 .back-logo-plate {
-  width: 100%;
-  background: #0b0e17;
-  border: 3px solid #ffffff;
-  border-radius: 12px;
-  padding: 10px 8px;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.55);
+  width: 100%; background: #0b0e17; border: 3px solid #ffffff; border-radius: 12px;
+  padding: 10px 8px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.55);
 }
-.back-logo-top {
-  font-size: 11px;
-  font-weight: 900;
-  color: #ef4444;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-.back-logo-main {
-  font-size: 20px;
-  font-weight: 900;
-  color: #4ade80;
-  text-transform: uppercase;
-  line-height: 1.05;
-  margin: 2px 0;
-}
-.back-logo-sub {
-  font-size: 10px;
-  font-weight: 800;
-  color: #f8fafc;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+.back-logo-top { font-size: 11px; font-weight: 900; color: #ef4444; letter-spacing: 1.5px; text-transform: uppercase; }
+.back-logo-main { font-size: 20px; font-weight: 900; color: #4ade80; text-transform: uppercase; line-height: 1.05; margin: 2px 0; }
+.back-logo-sub { font-size: 10px; font-weight: 800; color: #f8fafc; letter-spacing: 1px; text-transform: uppercase; }
 
-.back-tap-pill {
-  font-size: 11px;
-  font-weight: 900;
-  background: rgba(0,0,0,0.72);
-  color: #fde047;
-  padding: 5px 12px;
-  border-radius: 999px;
-  animation: pulseTap 1.4s infinite;
-}
-@keyframes pulseTap { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
-
-/* CARD FRONT */
-.card-face {
-  padding: 11px;
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(165deg, #1b243b, #0c1220);
-  border: 3.5px solid var(--common);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.78);
-}
-.card-face.full-scan {
-  padding: 0;
-  background: #000;
-}
-.card-face.full-scan .scan-full-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.card-face.full-scan .scan-overlay-bar {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  display: flex;
-  justify-content: space-between;
-  z-index: 7;
-}
-
-.card-face.rarity-rare {
-  border-color: var(--rare);
-  box-shadow: 0 0 26px rgba(56, 189, 248, 0.5), 0 24px 50px rgba(0,0,0,0.75);
-}
-.card-face.rarity-super {
-  border-color: var(--super);
-  box-shadow: 0 0 34px rgba(251, 191, 36, 0.65), 0 24px 50px rgba(0,0,0,0.75);
-}
-.card-face.rarity-ultra {
-  border-color: var(--ultra);
-  box-shadow: 0 0 46px rgba(232, 121, 249, 0.8), 0 24px 50px rgba(0,0,0,0.82);
-}
-
-/* Holographic & Foil Layers ON TOP OF SCANS */
+/* Holographic & Foil Layers */
 .holo-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-  opacity: 0;
+  position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0;
   mix-blend-mode: color-dodge;
-  background:
-    linear-gradient(
-      118deg,
-      transparent 10%,
-      rgba(255, 0, 128, 0.6) 28%,
-      rgba(255, 230, 0, 0.7) 46%,
-      rgba(0, 255, 255, 0.7) 64%,
-      rgba(168, 85, 247, 0.6) 80%,
-      transparent 92%
-    );
+  background: linear-gradient(118deg, transparent 10%, rgba(255,0,128,0.6) 28%, rgba(255,230,0,0.7) 46%, rgba(0,255,255,0.7) 64%, rgba(168,85,247,0.6) 80%, transparent 92%);
   background-size: 250% 250%;
   background-position: var(--hx, 50%) var(--hy, 50%);
 }
 .sparkle-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 6;
-  opacity: 0;
+  position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: 0;
   mix-blend-mode: screen;
   background-image:
     radial-gradient(circle at 20% 30%, rgba(255,255,255,0.85) 0 1.5px, transparent 2.5px),
@@ -545,99 +499,124 @@ body::before {
   background-position: var(--hx, 50%) var(--hy, 50%);
 }
 .card-face.rarity-rare .holo-layer { opacity: 0.36; }
-.card-face.rarity-super .holo-layer { opacity: 0.62; }
-.card-face.rarity-super .sparkle-layer { opacity: 0.55; }
-.card-face.rarity-ultra .holo-layer { opacity: 0.88; }
-.card-face.rarity-ultra .sparkle-layer { opacity: 0.9; }
+.card-face.rarity-super .holo-layer { opacity: 0.65; }
+.card-face.rarity-super .sparkle-layer { opacity: 0.58; }
+.card-face.rarity-ultra .holo-layer { opacity: 0.9; }
+.card-face.rarity-ultra .sparkle-layer { opacity: 0.92; }
 
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  z-index: 7;
-}
-.card-num {
-  font-size: 11px;
-  font-weight: 800;
-  background: rgba(0,0,0,0.65);
-  padding: 3px 7px;
-  border-radius: 6px;
-  color: #e2e8f0;
-}
-.rarity-badge {
-  font-size: 10px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  color: #070b14;
-}
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; z-index: 7; }
+.card-num { font-size: 11px; font-weight: 800; background: rgba(0,0,0,0.65); padding: 3px 7px; border-radius: 6px; color: #e2e8f0; }
+.rarity-badge { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; padding: 3px 8px; border-radius: 6px; color: #070b14; }
 .badge-common { background: #cbd5e1; }
 .badge-rare { background: #38bdf8; }
 .badge-super { background: #fbbf24; }
 .badge-ultra { background: linear-gradient(90deg, #f472b6, #fde047, #38bdf8); }
 
 .new-pill {
-  position: absolute;
-  top: 42px;
-  left: 12px;
-  z-index: 8;
-  background: var(--green);
-  color: #052e16;
-  font-size: 10px;
-  font-weight: 900;
-  padding: 3px 7px;
-  border-radius: 6px;
+  position: absolute; top: 42px; left: 12px; z-index: 8;
+  background: var(--green); color: #052e16; font-size: 10px; font-weight: 900;
+  padding: 3px 7px; border-radius: 6px;
 }
 
 .card-art-box {
-  flex: 1;
-  border-radius: 12px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,0.16);
-  margin-bottom: 9px;
-  z-index: 2;
+  flex: 1; border-radius: 12px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.16); margin-bottom: 9px; z-index: 2;
 }
 .card-art-emoji { font-size: 82px; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.6)); }
 .card-name { font-size: 16.5px; font-weight: 900; text-align: center; margin-bottom: 8px; z-index: 3; }
-
 .card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; z-index: 3; }
 .stat-cell {
-  background: rgba(0,0,0,0.48);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 8px;
-  padding: 5px 8px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 11.5px;
-  font-weight: 800;
+  background: rgba(0,0,0,0.48); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 5px 8px; display: flex; justify-content: space-between;
+  font-size: 11.5px; font-weight: 800;
 }
 .stat-cell span:first-child { color: var(--muted); font-weight: 600; }
 
-.reveal-hint { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
-.reveal-actions { width: 100%; display: flex; gap: 8px; justify-content: center; }
+.reveal-hint { font-size: 12px; font-weight: 700; color: #cbd5e1; text-align: center; padding: 6px 0; }
+
+/* ==================== SUMMARY 8-CARD GRID (TCG POCKET) ==================== */
+.summary-layer {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: 10px 14px 14px;
+  z-index: 35;
+  background: radial-gradient(circle at 50% 25%, #162038 0%, #070b14 85%);
+}
+.summary-layer.active { display: flex; }
+
+.summary-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 900;
+  margin-bottom: 4px;
+  color: #fde047;
+}
+.summary-sub {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.summary-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  align-content: center;
+}
+
+.sum-card {
+  aspect-ratio: 0.7;
+  border-radius: 10px;
+  background: #141c2f;
+  border: 2px solid var(--common);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  animation: sumPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+@keyframes sumPop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.sum-card.r-rare { border-color: var(--rare); box-shadow: 0 0 12px rgba(56,189,248,0.4); }
+.sum-card.r-super { border-color: var(--super); box-shadow: 0 0 16px rgba(251,191,36,0.55); }
+.sum-card.r-ultra { border-color: var(--ultra); box-shadow: 0 0 20px rgba(232,121,249,0.75); }
+.sum-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sum-emoji { font-size: 28px; margin-bottom: 3px; }
+.sum-name { font-size: 9px; font-weight: 800; line-height: 1.1; position: relative; z-index: 2; }
+.sum-new {
+  position: absolute; top: 3px; left: 3px; z-index: 3;
+  background: var(--green); color: #052e16; font-size: 8px; font-weight: 900;
+  padding: 1px 4px; border-radius: 4px;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
 
 .btn-primary {
   flex: 1;
-  max-width: 240px;
   border: none;
   border-radius: 14px;
-  padding: 13px 18px;
+  padding: 13px 16px;
   font-size: 14px;
   font-weight: 900;
   color: #070b14;
   background: linear-gradient(135deg, #fde047, #f59e0b);
-  box-shadow: 0 8px 22px rgba(251, 191, 36, 0.35);
+  box-shadow: 0 8px 22px rgba(251, 191, 36, 0.32);
   cursor: pointer;
 }
 .btn-primary:active { transform: scale(0.97); }
-
 .btn-sell-dup {
   border: 1px solid rgba(251, 191, 36, 0.45);
   background: rgba(251, 191, 36, 0.14);
@@ -647,6 +626,7 @@ body::before {
   font-size: 12.5px;
   font-weight: 800;
   cursor: pointer;
+  white-space: nowrap;
 }
 .btn-secondary {
   border: 1px solid var(--glass-border);
@@ -659,246 +639,98 @@ body::before {
   cursor: pointer;
 }
 
-/* ==================== ALBUM ==================== */
-.album-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 4px 14px 10px;
-}
+/* ==================== ALBUM, SHOP, MISSIONS & ADMIN ==================== */
+.album-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 14px 10px; }
 .album-progress-wrap { flex: 1; }
 .album-progress-text { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
 .album-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
 .album-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #22c55e); transition: width 0.3s ease; }
-
 .btn-mini-gold {
-  border: 1px solid rgba(251, 191, 36, 0.4);
-  background: rgba(251, 191, 36, 0.14);
-  color: #fde047;
-  border-radius: 10px;
-  padding: 7px 11px;
-  font-size: 11.5px;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
+  border: 1px solid rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.14);
+  color: #fde047; border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
-
 .scroll-area { flex: 1; overflow-y: auto; padding: 2px 14px 20px; }
-
 .album-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
 .album-slot {
-  aspect-ratio: 0.72;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.035);
-  border: 1px dashed rgba(255,255,255,0.12);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+  aspect-ratio: 0.72; border-radius: 12px; background: rgba(255,255,255,0.035);
+  border: 1px dashed rgba(255,255,255,0.12); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 5px; text-align: center; position: relative; overflow: hidden;
 }
 .album-slot.owned { border-style: solid; background: rgba(20, 29, 48, 0.85); cursor: pointer; }
 .album-slot.owned.r-rare { border-color: var(--rare); }
 .album-slot.owned.r-super { border-color: var(--super); }
 .album-slot.owned.r-ultra { border-color: var(--ultra); box-shadow: 0 0 12px rgba(232,121,249,0.35); }
 .album-slot img.slot-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
 .slot-emoji { font-size: 30px; margin-bottom: 4px; }
 .slot-name { font-size: 10px; font-weight: 700; line-height: 1.15; position: relative; z-index: 2; }
-.slot-qty {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  background: rgba(0,0,0,0.78);
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 5px;
-  border-radius: 6px;
-  z-index: 3;
-}
+.slot-qty { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.78); font-size: 10px; font-weight: 800; padding: 2px 5px; border-radius: 6px; z-index: 3; }
 .slot-locked { font-size: 18px; opacity: 0.25; }
 
-/* ==================== SHOP, MISSIONS & ADMIN ==================== */
 .section-head { font-size: 16px; font-weight: 900; padding: 6px 14px 10px; }
 .shop-list, .missions-list { display: flex; flex-direction: column; gap: 10px; }
-
 .card-row {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px;
+  padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .row-left { display: flex; align-items: center; gap: 11px; flex: 1; }
-.row-ico {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.06);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  flex-shrink: 0;
-}
+.row-ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
 .row-title { font-size: 13.5px; font-weight: 800; margin-bottom: 2px; }
 .row-desc { font-size: 11.5px; color: var(--muted); }
-
 .row-btn {
-  border: none;
-  border-radius: 11px;
-  padding: 9px 13px;
-  font-size: 12px;
-  font-weight: 900;
-  cursor: pointer;
-  white-space: nowrap;
-  background: linear-gradient(135deg, #38bdf8, #818cf8);
-  color: #070b14;
+  border: none; border-radius: 11px; padding: 9px 13px; font-size: 12px; font-weight: 900;
+  cursor: pointer; white-space: nowrap; background: linear-gradient(135deg, #38bdf8, #818cf8); color: #070b14;
 }
 .row-btn.gold { background: linear-gradient(135deg, #fde047, #f59e0b); }
 .row-btn.claimed { background: rgba(255,255,255,0.08); color: var(--muted); cursor: default; }
 
-/* Admin Panel Modal */
 .admin-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 8, 15, 0.94);
-  backdrop-filter: blur(14px);
-  display: none;
-  flex-direction: column;
-  z-index: 70;
-  padding: calc(14px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
-  overflow-y: auto;
+  position: fixed; inset: 0; background: rgba(5, 8, 15, 0.95); backdrop-filter: blur(14px);
+  display: none; flex-direction: column; z-index: 70;
+  padding: calc(14px + var(--safe-top)) 16px calc(16px + var(--safe-bottom)); overflow-y: auto;
 }
 .admin-modal.active { display: flex; }
-
-.admin-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
+.admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .admin-header h2 { margin: 0; font-size: 18px; }
-
 .form-box {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 14px;
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px;
+  padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;
 }
 .form-box label { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
 .form-box input[type="text"], .form-box select {
-  width: 100%;
-  background: rgba(0,0,0,0.45);
-  border: 1px solid rgba(255,255,255,0.16);
-  border-radius: 10px;
-  padding: 10px 12px;
-  color: #fff;
-  font-size: 14px;
-  outline: none;
+  width: 100%; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none;
 }
-.form-box input[type="file"] {
-  width: 100%;
-  color: #cbd5e1;
-  font-size: 13px;
-}
-.scan-preview-thumb {
-  width: 90px;
-  height: 128px;
-  border-radius: 10px;
-  object-fit: cover;
-  border: 2px solid var(--gold);
-  display: none;
-  margin: 4px auto;
-}
+.form-box input[type="file"] { width: 100%; color: #cbd5e1; font-size: 13px; }
+.scan-preview-thumb { width: 90px; height: 128px; border-radius: 10px; object-fit: cover; border: 2px solid var(--gold); display: none; margin: 4px auto; }
 
-/* ==================== BOTTOM NAV ==================== */
 .bottom-nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
   padding: 8px 12px calc(8px + var(--safe-bottom));
-  background: rgba(11, 17, 30, 0.92);
-  border-top: 1px solid rgba(255,255,255,0.08);
-  backdrop-filter: blur(16px);
-  z-index: 25;
+  background: rgba(11, 17, 30, 0.92); border-top: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px); z-index: 25;
 }
 .nav-btn {
-  position: relative;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  padding: 7px 4px;
-  color: var(--muted);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  font-size: 10.5px;
-  font-weight: 800;
-  cursor: pointer;
+  position: relative; background: transparent; border: 1px solid transparent; border-radius: 14px;
+  padding: 7px 4px; color: var(--muted); display: flex; flex-direction: column; align-items: center;
+  gap: 3px; font-size: 10.5px; font-weight: 800; cursor: pointer;
 }
-.nav-btn.active {
-  background: rgba(251, 191, 36, 0.14);
-  border-color: rgba(251, 191, 36, 0.35);
-  color: #fff;
-}
-.nav-dot {
-  position: absolute;
-  top: 6px;
-  right: 18px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ef4444;
-  display: none;
-}
+.nav-btn.active { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.35); color: #fff; }
+.nav-dot { position: absolute; top: 6px; right: 18px; width: 7px; height: 7px; border-radius: 50%; background: #ef4444; display: none; }
 .nav-dot.show { display: block; }
 
-/* ==================== MODAL & TOAST ==================== */
 .modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 8, 15, 0.92);
-  backdrop-filter: blur(12px);
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  z-index: 50;
-  perspective: 1200px;
+  position: fixed; inset: 0; background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(12px);
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  z-index: 50; perspective: 1200px;
 }
 .modal.active { display: flex; }
 
 .toast {
-  position: fixed;
-  top: calc(64px + var(--safe-top));
-  left: 50%;
+  position: fixed; top: calc(64px + var(--safe-top)); left: 50%;
   transform: translateX(-50%) translateY(-16px);
-  background: rgba(15, 23, 42, 0.96);
-  border: 1px solid rgba(251, 191, 36, 0.5);
-  color: #fff;
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 800;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.25s ease;
-  z-index: 90;
-  white-space: nowrap;
+  background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+  opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 90; white-space: nowrap;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -917,8 +749,8 @@ body::before {
       </div>
 
       <div class="hud-right">
+        <div class="curr-pill"><span>⏳</span><span id="hud-hours">24</span></div>
         <div class="curr-pill"><span>🪙</span><span id="hud-coins">300</span></div>
-        <div class="curr-pill"><span>💎</span><span id="hud-gems">15</span></div>
         <button class="admin-gear-btn" id="open-admin-btn" title="Админ-панель">⚙️</button>
       </div>
     </header>
@@ -926,6 +758,18 @@ body::before {
     <!-- VIEW: PACKS -->
     <main id="view-packs" class="view active">
       <div class="series-strip" id="pack-series-tabs"></div>
+
+      <!-- TCG Pocket Stamina Bar -->
+      <div class="stamina-bar-wrap" id="stamina-bar">
+        <div class="stamina-left">
+          <div class="stamina-pips">
+            <div class="stamina-pip"><div class="stamina-pip-fill" id="pip-0"></div></div>
+            <div class="stamina-pip"><div class="stamina-pip-fill" id="pip-1"></div></div>
+          </div>
+          <div class="stamina-text" id="stamina-text">⚡ 2 / 2 пака готовы</div>
+        </div>
+        <button class="btn-speedup" id="btn-speedup" style="display:none">Ускорить ⏳</button>
+      </div>
 
       <div class="stage" id="pack-stage">
         <div class="god-rays" id="god-rays"></div>
@@ -943,36 +787,41 @@ body::before {
 
         <canvas id="pack-3d-canvas"></canvas>
 
-        <div class="sub-tip" id="sub-tip">Покрути золотой пак по центру • Порви сверху</div>
-
         <div class="pack-footer" id="pack-footer">
           <button class="tier-btn active" data-tier="standard">
             <span>Обычный</span>
-            <small id="std-price-label" class="free-ready">БЕСПЛАТНО</small>
+            <small id="std-price-label" class="free-ready">1 ⚡</small>
           </button>
           <button class="tier-btn" data-tier="gold">
             <span>Золотой</span>
-            <small>350 🪙</small>
+            <small>300 🪙</small>
           </button>
           <button class="tier-btn" data-tier="ultra">
             <span>Ультра</span>
-            <small>15 💎</small>
+            <small>18 ⏳</small>
           </button>
         </div>
 
-        <!-- 2-Sided Card Reveal Layer -->
+        <!-- LIVE 8-CARD STACK (FLICK TO REVEAL) -->
         <div class="reveal-layer" id="reveal-layer">
           <div class="reveal-top">
             <div class="card-counter" id="card-counter">Карта 1 из 8</div>
-            <button class="skip-btn" id="skip-all-btn">Открыть все</button>
+            <button class="skip-btn" id="skip-all-btn">К итогам →</button>
           </div>
-          <div class="card-stage">
-            <div class="card-3d flipped-back" id="reveal-card"></div>
+          <div class="stack-stage">
+            <div class="card-stack" id="card-stack"></div>
           </div>
-          <div class="reveal-hint" id="reveal-hint">Нажми на рубашку, чтобы перевернуть карту!</div>
-          <div class="reveal-actions">
-            <button class="btn-sell-dup" id="sell-dup-btn" style="display:none">Продать дубль +<span id="dup-val">0</span> 🪙</button>
-            <button class="btn-primary" id="next-card-btn">Перевернуть ↻</button>
+          <div class="reveal-hint" id="reveal-hint">Смахни карту вверх или вбок • Наклони для голограммы</div>
+        </div>
+
+        <!-- SUMMARY 8-CARD GRID -->
+        <div class="summary-layer" id="summary-layer">
+          <div class="summary-title">Улов из пака (8 карт)</div>
+          <div class="summary-sub" id="summary-sub">Нажми на любую карту, чтобы рассмотреть в 3D</div>
+          <div class="summary-grid" id="summary-grid"></div>
+          <div class="summary-actions">
+            <button class="btn-sell-dup" id="sum-sell-dups-btn" style="display:none">Продать дубли +<span id="sum-dup-val">0</span> 🪙</button>
+            <button class="btn-primary" id="sum-done-btn">Забрать в альбом 📦</button>
           </div>
         </div>
       </div>
@@ -1044,13 +893,12 @@ body::before {
     </div>
   </div>
 
-  <!-- ADMIN PANEL: UPLOAD SCANS & MANAGE CARDS -->
+  <!-- ADMIN PANEL -->
   <div class="admin-modal" id="admin-modal">
     <div class="admin-header">
       <h2>⚙️ Админ-панель и сканы</h2>
       <button class="btn-secondary" id="close-admin-btn" style="padding:7px 14px;">Закрыть</button>
     </div>
-
     <div class="form-box">
       <div style="font-weight:800;font-size:14px;color:#fde047;">➕ Добавить карту со своим сканом</div>
       <div>
@@ -1067,7 +915,7 @@ body::before {
         <input type="text" id="adm-name" placeholder="Например: Леонардо в броне">
       </div>
       <div>
-        <label>Редкость (влияет на голографию и фольгу)</label>
+        <label>Редкость (голография и фольга)</label>
         <select id="adm-rarity">
           <option value="common">Обычная (матовая)</option>
           <option value="rare">Редкая (синяя фольга)</option>
@@ -1080,15 +928,14 @@ body::before {
         <input type="file" id="adm-file" accept="image/*">
         <img id="adm-preview" class="scan-preview-thumb" alt="preview">
       </div>
-      <button class="btn-primary" id="adm-add-btn" style="max-width:none;">Сохранить карту в игру</button>
+      <button class="btn-primary" id="adm-add-btn">Сохранить карту в игру</button>
     </div>
-
     <div class="form-box">
       <div style="font-weight:800;font-size:14px;">🛠️ Инструменты админа</div>
       <div style="font-size:12px;color:var(--muted);">Добавлено своих сканов: <b id="adm-custom-count">0</b></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="row-btn gold" id="adm-give-coins">+1000 🪙 (тест)</button>
-        <button class="row-btn" id="adm-give-gems">+50 💎 (тест)</button>
+        <button class="row-btn gold" id="adm-give-hours">+24 ⏳ (тест)</button>
+        <button class="row-btn" id="adm-give-coins">+1000 🪙 (тест)</button>
         <button class="row-btn" id="adm-export-btn" style="background:#334155;color:#fff;">Экспорт JSON</button>
       </div>
     </div>
@@ -1097,7 +944,6 @@ body::before {
   <div class="toast" id="toast"></div>
 
 <script>
-// ==================== БАЗА СЕРИЙ (64 КАРТЫ ПО УМОЛЧАНИЮ + СВОИ СКАНЫ) ====================
 const SERIES = [
   { id: 'mutants',  name: 'Пицца-Мутанты',   topTag: 'ПИЦЦА-ОТРЯД', sub: 'Боевая Четвёрка', emoji: '🐢🍕', tabEmoji: '🐢', packStyle: 'gold-foil', backClass: 'back-mutants', c1: '#854d0e', c2: '#eab308', c3: '#713f12' },
   { id: 'arachnid', name: 'Паутинный Герой', topTag: 'МЕГАПОЛИС',   sub: 'Герои и Злодеи',  emoji: '🕷️🕸️', tabEmoji: '🕷️', packStyle: 'red-foil',  backClass: 'back-arachnid', c1: '#7f1d1d', c2: '#dc2626', c3: '#1e3a8a' },
@@ -1187,20 +1033,14 @@ const BASE_CARDS_DB = {
   ]
 };
 
-// Load custom scanned cards added via Admin Panel
 let customCards = JSON.parse(localStorage.getItem('turbo_custom_cards_v1') || '{"mutants":[],"arachnid":[],"turbo":[],"mechs":[]}');
-function getSeriesCards(seriesId) {
-  return [...BASE_CARDS_DB[seriesId], ...(customCards[seriesId] || [])];
-}
-function getAllCardsFlat() {
-  return SERIES.flatMap(s => getSeriesCards(s.id));
-}
+function getSeriesCards(seriesId) { return [...BASE_CARDS_DB[seriesId], ...(customCards[seriesId] || [])]; }
+function getAllCardsFlat() { return SERIES.flatMap(s => getSeriesCards(s.id)); }
 
-// ==================== TELEGRAM SDK + HAPTICS ====================
+// ==================== TELEGRAM SDK + STRONG HAPTICS ====================
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) {
-  tg.ready();
-  tg.expand();
+  tg.ready(); tg.expand();
   try { tg.setHeaderColor('#070b14'); tg.setBackgroundColor('#070b14'); } catch (e) {}
 }
 
@@ -1209,9 +1049,7 @@ const haptic = {
   impact(s = 'medium') { try { tg?.HapticFeedback?.impactOccurred(s); } catch (e) {} },
   success() { try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {} },
   error() { try { tg?.HapticFeedback?.notificationOccurred('error'); } catch (e) {} },
-  tearStep() {
-    try { tg?.HapticFeedback?.impactOccurred('rigid'); } catch (e) {}
-  },
+  tearStep() { try { tg?.HapticFeedback?.impactOccurred('rigid'); } catch (e) {} },
   ripBurst() {
     try {
       tg?.HapticFeedback?.impactOccurred('heavy');
@@ -1246,97 +1084,154 @@ function initAudio() {
 }
 
 function playTearTick() {
-  initAudio();
-  if (!audioCtx) return;
+  initAudio(); if (!audioCtx) return;
   const len = Math.floor(audioCtx.sampleRate * 0.035);
   const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
   const ch = buf.getChannelData(0);
   for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
-  const src = audioCtx.createBufferSource();
-  src.buffer = buf;
-  const flt = audioCtx.createBiquadFilter();
-  flt.type = 'bandpass';
-  flt.frequency.value = 2800 + Math.random() * 1200;
-  const g = audioCtx.createGain();
-  g.gain.value = 0.14;
-  src.connect(flt).connect(g).connect(audioCtx.destination);
-  src.start();
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 2800 + Math.random() * 1200;
+  const g = audioCtx.createGain(); g.gain.value = 0.14;
+  src.connect(flt).connect(g).connect(audioCtx.destination); src.start();
 }
 
 function playBoom() {
-  initAudio();
-  if (!audioCtx) return;
-  const osc = audioCtx.createOscillator();
-  const g = audioCtx.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+  initAudio(); if (!audioCtx) return;
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = 'sine'; osc.frequency.setValueAtTime(160, audioCtx.currentTime);
   osc.frequency.exponentialRampToValueAtTime(42, audioCtx.currentTime + 0.28);
-  g.gain.setValueAtTime(0.26, audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-  osc.connect(g).connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + 0.31);
+  g.gain.setValueAtTime(0.26, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+  osc.connect(g).connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.31);
+}
+
+function playFlickSound() {
+  initAudio(); if (!audioCtx) return;
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = 'sine'; osc.frequency.setValueAtTime(420, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(190, audioCtx.currentTime + 0.09);
+  g.gain.setValueAtTime(0.1, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+  osc.connect(g).connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.11);
 }
 
 function playRaritySound(rarity) {
-  initAudio();
-  if (!audioCtx) return;
+  initAudio(); if (!audioCtx) return;
   const now = audioCtx.currentTime;
-  const notes = {
-    common: [330],
-    rare: [440, 554.37],
-    super: [523.25, 659.25, 783.99],
-    ultra: [523.25, 659.25, 783.99, 1046.5]
-  }[rarity] || [330];
-
+  const notes = { common: [330], rare: [440, 554.37], super: [523.25, 659.25, 783.99], ultra: [523.25, 659.25, 783.99, 1046.5] }[rarity] || [330];
   notes.forEach((freq, i) => {
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
     osc.type = rarity === 'ultra' ? 'triangle' : 'sine';
     osc.frequency.setValueAtTime(freq, now + i * 0.055);
     g.gain.setValueAtTime(0.14, now + i * 0.055);
     g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.32);
-    osc.connect(g).connect(audioCtx.destination);
-    osc.start(now + i * 0.055);
-    osc.stop(now + i * 0.055 + 0.34);
+    osc.connect(g).connect(audioCtx.destination); osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.34);
   });
 }
 
-// ==================== BALANCED ECONOMY & STATE ====================
-const FREE_PACK_COOLDOWN_MS = 60 * 1000; // 1 бесплатный пак каждые 60 сек
-const DAILY_BONUS_COOLDOWN_MS = 12 * 60 * 60 * 1000;
+// ==================== TCG POCKET STAMINA + HOURGLASS ECONOMY ====================
+const PACK_REFILL_MS = 12 * 60 * 60 * 1000; // 12 часов на 1 пак (как в TCG Pocket)
+const MAX_STAMINA = 2;
+const HOUR_MS = 60 * 60 * 1000;
+const DAILY_BONUS_MS = 12 * 60 * 60 * 1000;
 
 const DEFAULT_STATE = {
-  coins: 300, gems: 15, xp: 0, lvl: 1,
-  packsOpened: 0, dupsSold: 0, ultrasFound: 0,
-  lastFreePackAt: 0, lastDailyAt: 0,
-  collection: {}, claimedMissions: {}
+  coins: 300,
+  hourglasses: 24,
+  xp: 0,
+  lvl: 1,
+  packsOpened: 0,
+  dupsSold: 0,
+  ultrasFound: 0,
+  stamina: 2,
+  staminaUpdatedAt: Date.now(),
+  lastDailyAt: 0,
+  collection: {},
+  claimedMissions: {}
 };
 
-let state = Object.assign({}, DEFAULT_STATE, JSON.parse(localStorage.getItem('turbo_kiosk_v4') || '{}'));
+let state = Object.assign({}, DEFAULT_STATE, JSON.parse(localStorage.getItem('turbo_kiosk_pocket_v1') || '{}'));
+
+function syncStamina() {
+  const now = Date.now();
+  if (state.stamina >= MAX_STAMINA) {
+    state.stamina = MAX_STAMINA;
+    state.staminaUpdatedAt = now;
+    return;
+  }
+  const elapsed = now - state.staminaUpdatedAt;
+  const gained = Math.floor(elapsed / PACK_REFILL_MS);
+  if (gained > 0) {
+    state.stamina = Math.min(MAX_STAMINA, state.stamina + gained);
+    state.staminaUpdatedAt = state.stamina >= MAX_STAMINA ? now : state.staminaUpdatedAt + gained * PACK_REFILL_MS;
+  }
+}
+
+function getMsToNextPack() {
+  syncStamina();
+  if (state.stamina >= MAX_STAMINA) return 0;
+  return Math.max(0, PACK_REFILL_MS - (Date.now() - state.staminaUpdatedAt));
+}
+
+function formatHMS(ms) {
+  const s = Math.ceil(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function updateStaminaUI() {
+  syncStamina();
+  const msLeft = getMsToNextPack();
+  const prog = state.stamina >= MAX_STAMINA ? 100 : ((PACK_REFILL_MS - msLeft) / PACK_REFILL_MS) * 100;
+
+  document.getElementById('pip-0').style.width = (state.stamina >= 1 ? 100 : prog) + '%';
+  document.getElementById('pip-1').style.width = (state.stamina >= 2 ? 100 : (state.stamina === 1 ? prog : 0)) + '%';
+
+  const txt = document.getElementById('stamina-text');
+  const speedBtn = document.getElementById('btn-speedup');
+  const stdLbl = document.getElementById('std-price-label');
+
+  if (state.stamina >= MAX_STAMINA) {
+    txt.textContent = `⚡ ${MAX_STAMINA} / ${MAX_STAMINA} пака готовы`;
+    speedBtn.style.display = 'none';
+    stdLbl.textContent = '1 ⚡';
+    stdLbl.className = 'free-ready';
+  } else if (state.stamina === 1) {
+    txt.textContent = `⚡ 1 / 2 • +1 через ${formatHMS(msLeft)}`;
+    speedBtn.style.display = 'none';
+    stdLbl.textContent = '1 ⚡';
+    stdLbl.className = 'free-ready';
+  } else {
+    const hoursNeed = Math.max(1, Math.ceil(msLeft / HOUR_MS));
+    txt.textContent = `⚡ 0 / 2 • через ${formatHMS(msLeft)}`;
+    speedBtn.style.display = 'block';
+    speedBtn.textContent = `Открыть за ${hoursNeed} ⏳`;
+    stdLbl.textContent = `${hoursNeed} ⏳`;
+    stdLbl.className = '';
+  }
+}
+setInterval(updateStaminaUI, 1000);
+
+document.getElementById('btn-speedup').onclick = () => {
+  const msLeft = getMsToNextPack();
+  const hoursNeed = Math.max(1, Math.ceil(msLeft / HOUR_MS));
+  if (state.hourglasses < hoursNeed) {
+    haptic.error();
+    return showToast(`Нужно ${hoursNeed} ⏳ (забирай в Заданиях и Магазине!)`);
+  }
+  state.hourglasses -= hoursNeed;
+  state.stamina = 1;
+  state.staminaUpdatedAt = Date.now();
+  saveState();
+  haptic.success();
+  showToast(`Энергия восстановлена за ${hoursNeed} ⏳!`);
+};
 
 function saveState() {
-  localStorage.setItem('turbo_kiosk_v4', JSON.stringify(state));
+  localStorage.setItem('turbo_kiosk_pocket_v1', JSON.stringify(state));
   updateHUD();
   updateMissionsDot();
 }
-
-function isFreePackReady() {
-  return Date.now() - state.lastFreePackAt >= FREE_PACK_COOLDOWN_MS;
-}
-
-function updateFreeTimerLabel() {
-  const lbl = document.getElementById('std-price-label');
-  if (isFreePackReady()) {
-    lbl.textContent = 'БЕСПЛАТНО';
-    lbl.className = 'free-ready';
-  } else {
-    const sec = Math.ceil((FREE_PACK_COOLDOWN_MS - (Date.now() - state.lastFreePackAt)) / 1000);
-    lbl.textContent = `100 🪙 (фри ${sec}с)`;
-    lbl.className = '';
-  }
-}
-setInterval(updateFreeTimerLabel, 1000);
 
 function addXP(amount) {
   state.xp += amount;
@@ -1344,9 +1239,9 @@ function addXP(amount) {
   while (state.xp >= need) {
     state.xp -= need;
     state.lvl += 1;
-    state.gems += 3;
+    state.hourglasses += 6;
     state.coins += 100;
-    showToast(`Уровень ${state.lvl}! +100 🪙 +3 💎`);
+    showToast(`Уровень ${state.lvl}! +6 ⏳ +100 🪙`);
     need = state.lvl * 140;
   }
 }
@@ -1361,24 +1256,24 @@ function showToast(msg) {
 
 function updateHUD() {
   document.getElementById('hud-lvl').textContent = state.lvl;
+  document.getElementById('hud-hours').textContent = state.hourglasses.toLocaleString('ru-RU');
   document.getElementById('hud-coins').textContent = state.coins.toLocaleString('ru-RU');
-  document.getElementById('hud-gems').textContent = state.gems.toLocaleString('ru-RU');
   document.getElementById('hud-xp-fill').style.width = Math.min(100, (state.xp / (state.lvl * 140)) * 100) + '%';
-  updateFreeTimerLabel();
+  updateStaminaUI();
 }
 
 // ==================== PACK CONFIG ====================
 let currentSeriesId = 'mutants';
 let currentTier = 'standard';
 let currentPackCards = [];
+let currentPackNewFlags = [];
 let currentCardIdx = 0;
-let currentCardFlipped = false;
 let packIsOpen = false;
 
 const TIER_CONFIG = {
-  standard: { label: 'СТАНДАРТ • 8 КАРТ', costType: 'std',   cost: 100, border: '#facc15' },
-  gold:     { label: 'ЗОЛОТОЙ • 8 КАРТ',  costType: 'coins', cost: 350, border: '#fbbf24' },
-  ultra:    { label: 'УЛЬТРА • 8 КАРТ',   costType: 'gems',  cost: 15,  border: '#f0abfc' }
+  standard: { label: 'СТАНДАРТ • 8 КАРТ', costType: 'stamina', cost: 1,   border: '#facc15' },
+  gold:     { label: 'ЗОЛОТОЙ • 8 КАРТ',  costType: 'coins',   cost: 300, border: '#fbbf24' },
+  ultra:    { label: 'УЛЬТРА • 8 КАРТ',   costType: 'hours',   cost: 18,  border: '#f0abfc' }
 };
 
 // ==================== REAL 3D GOLD FOIL BOOSTER PACK (THREE.JS) ====================
@@ -1394,149 +1289,74 @@ renderer.toneMappingExposure = 1.22;
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 scene.add(new THREE.HemisphereLight(0xfef08a, 0x0f172a, 0.95));
-
-const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-keyLight.position.set(3.5, 4.5, 5.5);
-scene.add(keyLight);
-
-const rimGold = new THREE.PointLight(0xfbbf24, 3.6, 16);
-rimGold.position.set(-4, 1.5, 3.2);
-scene.add(rimGold);
-
-const rimWhite = new THREE.PointLight(0xe0f2fe, 2.6, 16);
-rimWhite.position.set(4, -1.5, 3.5);
-scene.add(rimWhite);
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.4); keyLight.position.set(3.5, 4.5, 5.5); scene.add(keyLight);
+const rimGold = new THREE.PointLight(0xfbbf24, 3.6, 16); rimGold.position.set(-4, 1.5, 3.2); scene.add(rimGold);
+const rimWhite = new THREE.PointLight(0xe0f2fe, 2.6, 16); rimWhite.position.set(4, -1.5, 3.5); scene.add(rimWhite);
 
 function createFoilBumpTexture() {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 768;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#808080';
-  ctx.fillRect(0, 0, 512, 768);
+  const c = document.createElement('canvas'); c.width = 512; c.height = 768;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, 512, 768);
   for (let i = 0; i < 60; i++) {
-    const x = Math.random() * 512;
-    const y = 65 + Math.random() * 638;
-    const len = 35 + Math.random() * 145;
-    const ang = (Math.random() - 0.5) * 1.6;
-    const grad = ctx.createLinearGradient(x, y, x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+    const x = Math.random() * 512, y = 65 + Math.random() * 638, len = 35 + Math.random() * 145, ang = (Math.random() - 0.5) * 1.6;
+    const grad = ctx.createLinearGradient(x, y, x + Math.cos(ang)*len, y + Math.sin(ang)*len);
     grad.addColorStop(0, 'rgba(128,128,128,0)');
     grad.addColorStop(0.5, i % 2 === 0 ? 'rgba(235,235,235,0.42)' : 'rgba(30,30,30,0.42)');
     grad.addColorStop(1, 'rgba(128,128,128,0)');
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 5 + Math.random() * 14;
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); ctx.stroke();
+    ctx.strokeStyle = grad; ctx.lineWidth = 5 + Math.random() * 14;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(ang)*len, y + Math.sin(ang)*len); ctx.stroke();
   }
   for (let x = 0; x < 512; x += 8) {
     ctx.fillStyle = (x % 16 === 0) ? '#ffffff' : '#141414';
-    ctx.fillRect(x, 0, 4, 54);
-    ctx.fillRect(x, 714, 4, 54);
+    ctx.fillRect(x, 0, 4, 54); ctx.fillRect(x, 714, 4, 54);
   }
   return new THREE.CanvasTexture(c);
 }
 const foilBumpTex = createFoilBumpTexture();
 
-// Authentic Gold-Foil Pack Texture inspired by reference image!
 function createPackTexture(series, tier) {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 768;
-  const ctx = c.getContext('2d');
-  const cfg = TIER_CONFIG[tier];
-
-  // Shiny metallic gold foil for Mutants (or series color)
+  const c = document.createElement('canvas'); c.width = 512; c.height = 768;
+  const ctx = c.getContext('2d'), cfg = TIER_CONFIG[tier];
   const g = ctx.createLinearGradient(0, 0, 512, 768);
   if (series.packStyle === 'gold-foil') {
-    g.addColorStop(0, '#92400e');
-    g.addColorStop(0.22, '#facc15');
-    g.addColorStop(0.45, '#fef08a');
-    g.addColorStop(0.68, '#ca8a04');
-    g.addColorStop(1, '#713f12');
+    g.addColorStop(0, '#92400e'); g.addColorStop(0.22, '#facc15'); g.addColorStop(0.45, '#fef08a');
+    g.addColorStop(0.68, '#ca8a04'); g.addColorStop(1, '#713f12');
   } else {
-    g.addColorStop(0, series.c1);
-    g.addColorStop(0.48, series.c2);
-    g.addColorStop(1, series.c3);
+    g.addColorStop(0, series.c1); g.addColorStop(0.48, series.c2); g.addColorStop(1, series.c3);
   }
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 512, 768);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 768);
 
-  // Crinkled specular streaks
-  ctx.save();
-  ctx.globalAlpha = 0.22;
-  ctx.fillStyle = '#ffffff';
+  ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = '#ffffff';
   ctx.beginPath(); ctx.moveTo(0, 150); ctx.lineTo(512, 20); ctx.lineTo(512, 110); ctx.lineTo(0, 240); ctx.fill();
   ctx.beginPath(); ctx.moveTo(0, 520); ctx.lineTo(512, 340); ctx.lineTo(512, 410); ctx.lineTo(0, 590); ctx.fill();
   ctx.restore();
 
-  // Chrome/Silver Crimped Edges Top & Bottom (just like reference!)
   const chromeG = ctx.createLinearGradient(0, 0, 512, 0);
-  chromeG.addColorStop(0, '#94a3b8');
-  chromeG.addColorStop(0.5, '#f8fafc');
-  chromeG.addColorStop(1, '#64748b');
-  ctx.fillStyle = chromeG;
-  ctx.fillRect(0, 0, 512, 50);
-  ctx.fillRect(0, 718, 512, 50);
+  chromeG.addColorStop(0, '#94a3b8'); chromeG.addColorStop(0.5, '#f8fafc'); chromeG.addColorStop(1, '#64748b');
+  ctx.fillStyle = chromeG; ctx.fillRect(0, 0, 512, 50); ctx.fillRect(0, 718, 512, 50);
   for (let x = 0; x < 512; x += 8) {
     ctx.fillStyle = (x % 16 === 0) ? 'rgba(255,255,255,0.65)' : 'rgba(15,23,42,0.55)';
-    ctx.fillRect(x, 0, 4, 50);
-    ctx.fillRect(x, 718, 4, 50);
+    ctx.fillRect(x, 0, 4, 50); ctx.fillRect(x, 718, 4, 50);
   }
 
-  // Dashed Tear Line
-  ctx.save();
-  ctx.strokeStyle = 'rgba(255,255,255,0.9)';
-  ctx.lineWidth = 4;
-  ctx.setLineDash([12, 10]);
-  ctx.beginPath(); ctx.moveTo(16, 132); ctx.lineTo(496, 132); ctx.stroke();
-  ctx.restore();
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 4; ctx.setLineDash([12, 10]);
+  ctx.beginPath(); ctx.moveTo(16, 132); ctx.lineTo(496, 132); ctx.stroke(); ctx.restore();
 
-  if (tier !== 'standard') {
-    ctx.strokeStyle = cfg.border;
-    ctx.lineWidth = 14;
-    ctx.strokeRect(10, 54, 492, 660);
-  }
+  if (tier !== 'standard') { ctx.strokeStyle = cfg.border; ctx.lineWidth = 14; ctx.strokeRect(10, 54, 492, 660); }
 
-  // Hero Emoji Cluster in upper-center
-  ctx.font = '152px -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.shadowColor = 'rgba(0,0,0,0.6)';
-  ctx.shadowBlur = 20;
-  ctx.fillText(series.emoji, 256, 305);
-  ctx.shadowBlur = 0;
+  ctx.font = '152px -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 20; ctx.fillText(series.emoji, 256, 305); ctx.shadowBlur = 0;
 
-  // Classic Comic/Graffiti Logo Plate (like reference!)
-  ctx.fillStyle = '#090d16';
-  ctx.beginPath();
-  ctx.roundRect(42, 435, 428, 178, 18);
-  ctx.fill();
-  ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = 7;
-  ctx.stroke();
+  ctx.fillStyle = '#090d16'; ctx.beginPath(); ctx.roundRect(42, 435, 428, 178, 18); ctx.fill();
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 7; ctx.stroke();
 
-  // Red top ribbon text
-  ctx.fillStyle = '#ef4444';
-  ctx.font = '900 24px -apple-system, sans-serif';
-  ctx.fillText(series.topTag, 256, 472);
+  ctx.fillStyle = '#ef4444'; ctx.font = '900 24px -apple-system, sans-serif'; ctx.fillText(series.topTag, 256, 472);
+  ctx.fillStyle = '#4ade80'; ctx.font = '900 44px -apple-system, sans-serif'; ctx.fillText(series.name.toUpperCase(), 256, 528);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 22px -apple-system, sans-serif'; ctx.fillText(series.sub.toUpperCase(), 256, 578);
 
-  // Bold green/yellow main title
-  ctx.fillStyle = '#4ade80';
-  ctx.font = '900 44px -apple-system, sans-serif';
-  ctx.fillText(series.name.toUpperCase(), 256, 528);
+  ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.beginPath(); ctx.roundRect(118, 642, 276, 42, 21); ctx.fill();
+  ctx.fillStyle = '#fde047'; ctx.font = '900 19px -apple-system, sans-serif'; ctx.fillText(cfg.label, 256, 664);
 
-  // White bottom subtitle
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '900 22px -apple-system, sans-serif';
-  ctx.fillText(series.sub.toUpperCase(), 256, 578);
-
-  // Tier pill at bottom
-  ctx.fillStyle = 'rgba(0,0,0,0.72)';
-  ctx.beginPath(); ctx.roundRect(118, 642, 276, 42, 21); ctx.fill();
-  ctx.fillStyle = '#fde047';
-  ctx.font = '900 19px -apple-system, sans-serif';
-  ctx.fillText(cfg.label, 256, 664);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   return tex;
 }
 
@@ -1546,55 +1366,35 @@ function createPillowSliceGeometry(vMin, vMax, segY) {
   const geo = new THREE.BoxGeometry(PACK_W, sliceH, 1.0, 30, segY, 3);
   const pos = geo.attributes.position, uv = geo.attributes.uv;
   const yCenter = ((vMin + vMax) / 2) * (PACK_H / 2);
-
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), localY = pos.getY(i), z = pos.getZ(i);
-    const worldY = localY + yCenter;
-    const u = x / (PACK_W / 2), v = worldY / (PACK_H / 2);
-
+    const worldY = localY + yCenter, u = x / (PACK_W / 2), v = worldY / (PACK_H / 2);
     let halfDepth;
-    if (v > 0.85 || v < -0.85) {
-      halfDepth = 0.028 + Math.sin(u * 56) * 0.014;
-    } else {
-      const normV = (v + 0.85) / 1.70;
-      const puffX = Math.cos(u * Math.PI * 0.5);
-      const puffY = Math.pow(Math.sin(normV * Math.PI), 0.52);
-      const crinkle = Math.sin(u * 11 + v * 15) * 0.014 * (1 - puffX * puffY);
-      halfDepth = 0.032 + 0.34 * puffX * puffY + crinkle;
+    if (v > 0.85 || v < -0.85) halfDepth = 0.028 + Math.sin(u * 56) * 0.014;
+    else {
+      const normV = (v + 0.85) / 1.70, puffX = Math.cos(u * Math.PI * 0.5), puffY = Math.pow(Math.sin(normV * Math.PI), 0.52);
+      halfDepth = 0.032 + 0.34 * puffX * puffY + Math.sin(u * 11 + v * 15) * 0.014 * (1 - puffX * puffY);
     }
-    pos.setZ(i, z * halfDepth);
-    uv.setXY(i, (u + 1) * 0.5, (v + 1) * 0.5);
+    pos.setZ(i, z * halfDepth); uv.setXY(i, (u + 1) * 0.5, (v + 1) * 0.5);
   }
-  geo.translate(0, yCenter, 0);
-  geo.computeVertexNormals();
-  return geo;
+  geo.translate(0, yCenter, 0); geo.computeVertexNormals(); return geo;
 }
 
-const packGroup = new THREE.Group();
-scene.add(packGroup);
-
+const packGroup = new THREE.Group(); scene.add(packGroup);
 const bodyGeo = createPillowSliceGeometry(-1.0, 0.66, 36);
 const flapGeo = createPillowSliceGeometry(0.66, 1.0, 12);
-
-const frontMat = new THREE.MeshPhysicalMaterial({
-  metalness: 0.68, roughness: 0.22, clearcoat: 0.95, clearcoatRoughness: 0.16,
-  bumpMap: foilBumpTex, bumpScale: 0.028
-});
-const silverBackMat = new THREE.MeshStandardMaterial({
-  color: 0xd4af37, metalness: 0.9, roughness: 0.24, bumpMap: foilBumpTex, bumpScale: 0.022
-});
+const frontMat = new THREE.MeshPhysicalMaterial({ metalness: 0.68, roughness: 0.22, clearcoat: 0.95, clearcoatRoughness: 0.16, bumpMap: foilBumpTex, bumpScale: 0.028 });
+const silverBackMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.24, bumpMap: foilBumpTex, bumpScale: 0.022 });
 const packMaterials = [silverBackMat, silverBackMat, silverBackMat, silverBackMat, frontMat, silverBackMat];
-
 const bodyMesh = new THREE.Mesh(bodyGeo, packMaterials);
 const flapMesh = new THREE.Mesh(flapGeo, packMaterials);
-packGroup.add(bodyMesh);
-packGroup.add(flapMesh);
+packGroup.add(bodyMesh); packGroup.add(flapMesh);
 
-const innerCardGeo = new THREE.BoxGeometry(1.72, 2.45, 0.04);
-const innerCardMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.65, metalness: 0.6, roughness: 0.2 });
-const innerCardMesh = new THREE.Mesh(innerCardGeo, innerCardMat);
-innerCardMesh.visible = false;
-packGroup.add(innerCardMesh);
+const innerCardMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(1.72, 2.45, 0.04),
+  new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.65, metalness: 0.6, roughness: 0.2 })
+);
+innerCardMesh.visible = false; packGroup.add(innerCardMesh);
 
 function updatePack3DTexture() {
   const s = SERIES.find(x => x.id === currentSeriesId);
@@ -1606,11 +1406,8 @@ function updatePack3DTexture() {
 
 function resize3D() {
   const stage = document.getElementById('pack-stage');
-  const w = stage.clientWidth || window.innerWidth;
-  const h = stage.clientHeight || window.innerHeight;
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w, h, false);
+  const w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
+  camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
 }
 window.addEventListener('resize', resize3D);
 
@@ -1627,18 +1424,20 @@ packCanvas.addEventListener('pointerdown', e => {
   dragStartX = e.clientX; dragStartY = e.clientY;
 
   if (relY < 0.36) {
+    syncStamina();
     const cfg = TIER_CONFIG[currentTier];
-    if (cfg.costType === 'std' && !isFreePackReady() && state.coins < cfg.cost) {
-      haptic.error();
-      return showToast(`Нужно ${cfg.cost} 🪙 или подожди бесплатный пак!`);
+    if (cfg.costType === 'stamina' && state.stamina < 1) {
+      const hoursNeed = Math.max(1, Math.ceil(getMsToNextPack() / HOUR_MS));
+      if (state.hourglasses < hoursNeed) {
+        haptic.error();
+        return showToast(`Нет энергии! Нужно ${hoursNeed} ⏳`);
+      }
     }
     if (cfg.costType === 'coins' && state.coins < cfg.cost) {
-      haptic.error();
-      return showToast(`Нужно ${cfg.cost} 🪙 (продай дубли в альбоме!)`);
+      haptic.error(); return showToast(`Нужно ${cfg.cost} 🪙 (продай дубли!)`);
     }
-    if (cfg.costType === 'gems' && state.gems < cfg.cost) {
-      haptic.error();
-      return showToast(`Нужно ${cfg.cost} 💎 (выполняй задания!)`);
+    if (cfg.costType === 'hours' && state.hourglasses < cfg.cost) {
+      haptic.error(); return showToast(`Нужно ${cfg.cost} ⏳ (выполняй задания!)`);
     }
     isTearing = true; tearPct = 0; lastTickStep = 0;
     packCanvas.setPointerCapture(e.pointerId);
@@ -1669,13 +1468,8 @@ packCanvas.addEventListener('pointermove', e => {
 });
 
 packCanvas.addEventListener('pointerup', () => {
-  if (isTearing && !packIsOpen) {
-    isTearing = false; tearPct = 0;
-    flapMesh.position.set(0, 0, 0); flapMesh.rotation.set(0, 0, 0);
-  }
-  if (isDraggingOrbit) {
-    isDraggingOrbit = false; targetRotX = 0.06; targetRotY = -0.18;
-  }
+  if (isTearing && !packIsOpen) { isTearing = false; tearPct = 0; flapMesh.position.set(0,0,0); flapMesh.rotation.set(0,0,0); }
+  if (isDraggingOrbit) { isDraggingOrbit = false; targetRotX = 0.06; targetRotY = -0.18; }
 });
 
 const clock = new THREE.Clock();
@@ -1705,7 +1499,7 @@ function render3DLoop() {
   renderer.render(scene, camera);
 }
 
-// ==================== PACK GENERATION ====================
+// ==================== PACK GENERATION & LIVE 8-CARD STACK ====================
 function generatePack(seriesId, tier) {
   const pool = getSeriesCards(seriesId);
   const byR = {
@@ -1716,7 +1510,6 @@ function generatePack(seriesId, tier) {
   };
   const pick = arr => arr[Math.floor(Math.random() * arr.length)] || pool[0];
   const cards = [];
-
   if (tier === 'ultra') {
     for (let i = 0; i < 3; i++) cards.push(pick(byR.common));
     for (let i = 0; i < 2; i++) cards.push(pick(byR.rare));
@@ -1729,10 +1522,10 @@ function generatePack(seriesId, tier) {
     cards.push(Math.random() < 0.30 ? pick(byR.ultra) : pick(byR.super));
   } else {
     for (let i = 0; i < 5; i++) cards.push(pick(byR.common));
-    for (let i = 0; i < 2; i++) cards.push(Math.random() < 0.20 ? pick(byR.super) : pick(byR.rare));
+    for (let i = 0; i < 2; i++) cards.push(Math.random() < 0.22 ? pick(byR.super) : pick(byR.rare));
     const r = Math.random();
-    if (r < 0.10) cards.push(pick(byR.ultra));
-    else if (r < 0.45) cards.push(pick(byR.super));
+    if (r < 0.12) cards.push(pick(byR.ultra));
+    else if (r < 0.48) cards.push(pick(byR.super));
     else cards.push(pick(byR.rare));
   }
   return cards;
@@ -1740,27 +1533,42 @@ function generatePack(seriesId, tier) {
 
 function openPack() {
   packIsOpen = true; isOpeningAnim = true; openAnimTime = 0;
+  syncStamina();
   const cfg = TIER_CONFIG[currentTier];
-  if (cfg.costType === 'std') {
-    if (isFreePackReady()) state.lastFreePackAt = Date.now();
-    else state.coins -= cfg.cost;
+  if (cfg.costType === 'stamina') {
+    if (state.stamina >= 1) {
+      if (state.stamina === MAX_STAMINA) state.staminaUpdatedAt = Date.now();
+      state.stamina -= 1;
+    } else {
+      const hoursNeed = Math.max(1, Math.ceil(getMsToNextPack() / HOUR_MS));
+      state.hourglasses -= hoursNeed;
+      state.stamina = 0;
+      state.staminaUpdatedAt = Date.now();
+    }
   } else if (cfg.costType === 'coins') {
     state.coins -= cfg.cost;
-  } else if (cfg.costType === 'gems') {
-    state.gems -= cfg.cost;
+  } else if (cfg.costType === 'hours') {
+    state.hourglasses -= cfg.cost;
   }
-  state.packsOpened += 1;
-  saveState();
 
+  state.packsOpened += 1;
   currentPackCards = generatePack(currentSeriesId, currentTier);
-  currentCardIdx = 0;
+  currentPackNewFlags = currentPackCards.map(c => !state.collection[c.id]);
+
+  // Credit cards to collection immediately so progress is never lost
+  currentPackCards.forEach(c => {
+    state.collection[c.id] = (state.collection[c.id] || 0) + 1;
+    if (c.rarity === 'ultra') state.ultrasFound += 1;
+    addXP(RARITY_INFO[c.rarity].xp);
+  });
+  saveState();
 
   haptic.ripBurst(); playBoom();
   document.getElementById('god-rays').classList.add('burst');
   document.getElementById('pack-hint').style.opacity = '0';
-  document.getElementById('sub-tip').style.opacity = '0';
   document.getElementById('pack-footer').style.opacity = '0';
   document.getElementById('pack-footer').style.pointerEvents = 'none';
+  document.getElementById('stamina-bar').style.opacity = '0';
 
   innerCardMesh.visible = true; innerCardMesh.position.set(0, -0.1, 0);
   spawnParticles(window.innerWidth / 2, window.innerHeight / 2 - 50, '#fde047', 42);
@@ -1768,30 +1576,15 @@ function openPack() {
 
   setTimeout(() => {
     isOpeningAnim = false;
+    currentCardIdx = 0;
+    buildLiveCardStack();
     document.getElementById('reveal-layer').classList.add('active');
-    showRevealCard(0);
-  }, 700);
+  }, 660);
 }
 
-function resetPack() {
-  packIsOpen = false; isOpeningAnim = false; tearPct = 0;
-  flapMesh.position.set(0, 0, 0); flapMesh.rotation.set(0, 0, 0);
-  packGroup.position.set(0, 0.08, 0); innerCardMesh.visible = false;
-  document.getElementById('god-rays').classList.remove('burst');
-  document.getElementById('pack-hint').style.opacity = '1';
-  document.getElementById('sub-tip').style.opacity = '1';
-  document.getElementById('pack-footer').style.opacity = '1';
-  document.getElementById('pack-footer').style.pointerEvents = 'auto';
-  document.getElementById('reveal-layer').classList.remove('active');
-}
-
-// ==================== 2-SIDED CARD RENDER & FLIP ====================
-function buildTwoSidedCardHTML(card, seriesId, isNew = false, showTapHint = true) {
-  const s = SERIES.find(x => x.id === seriesId) || SERIES[0];
-  let frontInner;
+function buildFrontCardHTML(card, isNew) {
   if (card.img) {
-    // REAL UPLOADED SCAN + HOLOGRAPHIC RARITY FOIL ON TOP!
-    frontInner = `
+    return `
       <div class="card-side card-face full-scan rarity-${card.rarity}">
         <img class="scan-full-img" src="${card.img}" alt="${card.name}">
         <div class="holo-layer"></div>
@@ -1803,26 +1596,29 @@ function buildTwoSidedCardHTML(card, seriesId, isNew = false, showTapHint = true
         </div>
       </div>
     `;
-  } else {
-    const statsHTML = Object.entries(card.stats || { 'Сила': 85, 'Уровень': 90 })
-      .map(([k, v]) => `<div class="stat-cell"><span>${k}</span><span>${v}</span></div>`).join('');
-    frontInner = `
-      <div class="card-side card-face rarity-${card.rarity}">
-        <div class="holo-layer"></div>
-        <div class="sparkle-layer"></div>
-        ${isNew ? '<div class="new-pill">НОВАЯ!</div>' : ''}
-        <div class="card-header">
-          <span class="card-num">${card.num}</span>
-          <span class="rarity-badge badge-${card.rarity}">${RARITY_INFO[card.rarity].label}</span>
-        </div>
-        <div class="card-art-box" style="background:${card.bg || '#1e293b'}"><div class="card-art-emoji">${card.emoji || '🃏'}</div></div>
-        <div class="card-name">${card.name}</div>
-        <div class="card-stats">${statsHTML}</div>
-      </div>
-    `;
   }
+  const statsHTML = Object.entries(card.stats || { 'Сила': 85, 'Уровень': 90 })
+    .map(([k, v]) => `<div class="stat-cell"><span>${k}</span><span>${v}</span></div>`).join('');
+  return `
+    <div class="card-side card-face rarity-${card.rarity}">
+      <div class="holo-layer"></div>
+      <div class="sparkle-layer"></div>
+      ${isNew ? '<div class="new-pill">НОВАЯ!</div>' : ''}
+      <div class="card-header">
+        <span class="card-num">${card.num}</span>
+        <span class="rarity-badge badge-${card.rarity}">${RARITY_INFO[card.rarity].label}</span>
+      </div>
+      <div class="card-art-box" style="background:${card.bg || '#1e293b'}"><div class="card-art-emoji">${card.emoji || '🃏'}</div></div>
+      <div class="card-name">${card.name}</div>
+      <div class="card-stats">${statsHTML}</div>
+    </div>
+  `;
+}
 
-  const backInner = `
+function buildTwoSidedCardHTML(card, seriesId) {
+  const s = SERIES.find(x => x.id === seriesId) || SERIES[0];
+  const front = buildFrontCardHTML(card, false);
+  const back = `
     <div class="card-side card-back ${s.backClass}">
       <div class="back-emblem">${s.emoji}</div>
       <div class="back-logo-plate">
@@ -1830,154 +1626,246 @@ function buildTwoSidedCardHTML(card, seriesId, isNew = false, showTapHint = true
         <div class="back-logo-main">${s.name}</div>
         <div class="back-logo-sub">${s.sub}</div>
       </div>
-      ${showTapHint ? '<div class="back-tap-pill">НАЖМИ, ЧТОБЫ ОТКРЫТЬ</div>' : '<div style="height:22px"></div>'}
+      <div style="height:18px"></div>
     </div>
   `;
-  return frontInner + backInner;
+  return front + back;
 }
 
-function attachCardTilt(cardEl, onTap) {
-  let dragging = false;
-  let moved = false;
-  let startX = 0, startY = 0;
+function buildLiveCardStack() {
+  const stackEl = document.getElementById('card-stack');
+  stackEl.innerHTML = '';
+  // Render from bottom (7) to top (0) so z-order is natural
+  for (let i = currentPackCards.length - 1; i >= 0; i--) {
+    const card = currentPackCards[i];
+    const el = document.createElement('div');
+    el.className = `stack-card peek-${card.rarity}`;
+    el.dataset.idx = i;
+    el.innerHTML = buildFrontCardHTML(card, currentPackNewFlags[i]);
+    stackEl.appendChild(el);
+  }
+  layoutStack(true);
+}
+
+function layoutStack(triggerFX = false) {
+  const stackEl = document.getElementById('card-stack');
+  const cards = Array.from(stackEl.querySelectorAll('.stack-card'));
+  document.getElementById('card-counter').textContent = `Карта ${Math.min(currentCardIdx + 1, 8)} из 8`;
+
+  cards.forEach(el => {
+    const idx = Number(el.dataset.idx);
+    const offset = idx - currentCardIdx;
+    if (offset < 0) return; // already flicked away
+    const ty = offset * 7;
+    const tz = -offset * 16;
+    const sc = Math.max(0.84, 1 - offset * 0.025);
+    el.style.zIndex = 20 - offset;
+    el.style.transform = `translate3d(0px, ${ty}px, ${tz}px) scale(${sc})`;
+    el.style.pointerEvents = offset === 0 ? 'auto' : 'none';
+    if (offset === 0) attachFlickAndHolo(el, idx);
+  });
+
+  if (triggerFX && currentCardIdx < currentPackCards.length) {
+    const topCard = currentPackCards[currentCardIdx];
+    playRaritySound(topCard.rarity);
+    if (topCard.rarity === 'ultra') {
+      haptic.ultraBurst();
+      spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#f0abfc', 70);
+      spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#fde047', 45);
+    } else if (topCard.rarity === 'super') {
+      haptic.superBurst();
+      spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#fbbf24', 36);
+    } else if (topCard.rarity === 'rare') {
+      haptic.impact('rigid');
+    } else {
+      haptic.impact('medium');
+    }
+  }
+}
+
+function attachFlickAndHolo(cardEl, idx) {
+  let dragging = false, startX = 0, startY = 0, startTime = 0, dx = 0, dy = 0;
   let lastZone = -1;
 
   cardEl.onpointerdown = e => {
     dragging = true;
-    moved = false;
-    startX = e.clientX;
-    startY = e.clientY;
-    lastZone = -1;
+    startX = e.clientX; startY = e.clientY;
+    startTime = Date.now();
+    dx = 0; dy = 0; lastZone = -1;
+    cardEl.classList.add('dragging');
     try { cardEl.setPointerCapture(e.pointerId); } catch (err) {}
   };
 
   cardEl.onpointermove = e => {
-    if (!dragging || cardEl.classList.contains('flipped-back')) return;
-    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) moved = true;
-    cardEl.classList.add('tilting');
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    dy = e.clientY - startY;
+    const dist = Math.hypot(dx, dy);
+
+    // Holo shimmer follows finger smoothly
     const r = cardEl.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-    cardEl.style.transform = `rotateX(${(0.5 - y) * 34}deg) rotateY(${(x - 0.5) * 36}deg)`;
+    const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
     const holo = cardEl.querySelector('.holo-layer');
     const spk = cardEl.querySelector('.sparkle-layer');
-    if (holo) { holo.style.setProperty('--hx', `${x * 100}%`); holo.style.setProperty('--hy', `${y * 100}%`); }
-    if (spk) { spk.style.setProperty('--hx', `${x * 100}%`); spk.style.setProperty('--hy', `${y * 100}%`); }
+    if (holo) { holo.style.setProperty('--hx', `${nx * 100}%`); holo.style.setProperty('--hy', `${ny * 100}%`); }
+    if (spk) { spk.style.setProperty('--hx', `${nx * 100}%`); spk.style.setProperty('--hy', `${ny * 100}%`); }
 
-    const zone = Math.floor(x * 4);
-    if (moved && zone !== lastZone) {
-      lastZone = zone;
-      haptic.tick();
+    // Combine 3D tilt + physical card drag
+    const rotY = (nx - 0.5) * 26 + dx * 0.06;
+    const rotX = (0.5 - ny) * 22 - dy * 0.05;
+    const rotZ = dx * 0.065;
+    cardEl.style.transform = `translate3d(${dx}px, ${dy}px, 12px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`;
+
+    const zone = Math.floor(nx * 4);
+    if (dist > 10 && zone !== lastZone) { lastZone = zone; haptic.tick(); }
+  };
+
+  const endFlick = () => {
+    if (!dragging) return;
+    dragging = false;
+    cardEl.classList.remove('dragging');
+    const dist = Math.hypot(dx, dy);
+    const dt = Math.max(1, Date.now() - startTime);
+    const vel = dist / dt;
+
+    if (dist > 85 || (dist > 35 && vel > 0.45)) {
+      // FLICK CARD OFF THE STACK!
+      const flyX = dx === 0 && dy === 0 ? 0 : (dx / dist) * 520;
+      const flyY = dx === 0 && dy === 0 ? -620 : (dy / dist) * 520;
+      cardEl.classList.add('fly-out');
+      cardEl.style.transform = `translate3d(${flyX}px, ${flyY}px, 40px) rotateZ(${dx * 0.18}deg)`;
+      playFlickSound();
+      haptic.impact('rigid');
+
+      currentCardIdx++;
+      if (currentCardIdx >= currentPackCards.length) {
+        setTimeout(showSummaryScreen, 260);
+      } else {
+        layoutStack(true);
+      }
+    } else {
+      // Snap back onto stack
+      cardEl.style.transform = `translate3d(0px, 0px, 0px) scale(1)`;
     }
   };
 
-  const endDrag = e => {
-    if (!dragging) return;
-    dragging = false;
-    cardEl.classList.remove('tilting');
-    if (!cardEl.classList.contains('flipped-back')) cardEl.style.transform = '';
-    if (!moved && onTap) onTap();
-  };
-
-  cardEl.onpointerup = endDrag;
-  cardEl.onpointercancel = endDrag;
+  cardEl.onpointerup = endFlick;
+  cardEl.onpointercancel = endFlick;
 }
-
-function showRevealCard(idx) {
-  const card = currentPackCards[idx];
-  const isNew = !state.collection[card.id];
-  currentCardFlipped = false;
-
-  document.getElementById('card-counter').textContent = `Карта ${idx + 1} из ${currentPackCards.length}`;
-  document.getElementById('sell-dup-btn').style.display = 'none';
-  document.getElementById('reveal-hint').textContent = 'Нажми на рубашку, чтобы перевернуть карту!';
-  document.getElementById('next-card-btn').textContent = 'Перевернуть ↻';
-
-  const cardEl = document.getElementById('reveal-card');
-  cardEl.style.transform = '';
-  cardEl.classList.add('flipped-back');
-  cardEl.innerHTML = buildTwoSidedCardHTML(card, currentSeriesId, isNew, true);
-
-  attachCardTilt(cardEl, () => {
-    if (!currentCardFlipped) flipCurrentCard();
-    else nextCard();
-  });
-}
-
-function flipCurrentCard() {
-  if (currentCardFlipped) return;
-  currentCardFlipped = true;
-  const card = currentPackCards[currentCardIdx];
-  const isDup = !!state.collection[card.id];
-
-  state.collection[card.id] = (state.collection[card.id] || 0) + 1;
-  if (card.rarity === 'ultra') state.ultrasFound += 1;
-  addXP(RARITY_INFO[card.rarity].xp);
-  saveState();
-
-  const cardEl = document.getElementById('reveal-card');
-  cardEl.classList.remove('flipped-back');
-
-  playRaritySound(card.rarity);
-  if (card.rarity === 'ultra') {
-    haptic.ultraBurst();
-    spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#f0abfc', 65);
-    spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#fde047', 40);
-  } else if (card.rarity === 'super') {
-    haptic.superBurst();
-    spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#fbbf24', 36);
-  } else if (card.rarity === 'rare') {
-    haptic.impact('rigid');
-  } else {
-    haptic.impact('medium');
-  }
-
-  document.getElementById('reveal-hint').textContent = 'Крути карту пальцем, чтобы увидеть голограмму!';
-  if (isDup) {
-    document.getElementById('sell-dup-btn').style.display = 'block';
-    document.getElementById('dup-val').textContent = RARITY_INFO[card.rarity].sell;
-  }
-  document.getElementById('next-card-btn').textContent =
-    currentCardIdx === currentPackCards.length - 1 ? 'Забрать и открыть еще 📦' : 'Следующая →';
-}
-
-function nextCard() {
-  if (!currentCardFlipped) return flipCurrentCard();
-  if (currentCardIdx < currentPackCards.length - 1) {
-    currentCardIdx++;
-    showRevealCard(currentCardIdx);
-  } else {
-    haptic.tick();
-    resetPack();
-  }
-}
-
-document.getElementById('next-card-btn').onclick = nextCard;
-
-document.getElementById('sell-dup-btn').onclick = () => {
-  const card = currentPackCards[currentCardIdx];
-  if (state.collection[card.id] > 1) {
-    state.collection[card.id] -= 1;
-    const val = RARITY_INFO[card.rarity].sell;
-    state.coins += val; state.dupsSold += 1;
-    saveState(); haptic.impact('medium');
-    showToast(`Продано за +${val} 🪙`);
-    document.getElementById('sell-dup-btn').style.display = 'none';
-  }
-};
 
 document.getElementById('skip-all-btn').onclick = () => {
-  const start = currentCardFlipped ? currentCardIdx + 1 : currentCardIdx;
-  for (let i = start; i < currentPackCards.length; i++) {
-    const c = currentPackCards[i];
-    state.collection[c.id] = (state.collection[c.id] || 0) + 1;
-    if (c.rarity === 'ultra') state.ultrasFound += 1;
-    addXP(RARITY_INFO[c.rarity].xp);
+  haptic.impact('medium');
+  showSummaryScreen();
+};
+
+// ==================== SUMMARY 8-CARD GRID ====================
+function showSummaryScreen() {
+  document.getElementById('reveal-layer').classList.remove('active');
+  const grid = document.getElementById('summary-grid');
+  grid.innerHTML = '';
+
+  let dupCoins = 0;
+  let dupIds = [];
+  currentPackCards.forEach((c, idx) => {
+    const isNew = currentPackNewFlags[idx];
+    if (!isNew) {
+      dupCoins += RARITY_INFO[c.rarity].sell;
+      dupIds.push(c.id);
+    }
+    const el = document.createElement('div');
+    el.className = `sum-card r-${c.rarity}`;
+    el.style.animationDelay = `${idx * 45}ms`;
+    el.innerHTML = `
+      ${isNew ? '<div class="sum-new">NEW</div>' : ''}
+      ${c.img ? `<img src="${c.img}" alt="${c.name}">` : `<div class="sum-emoji">${c.emoji}</div><div class="sum-name">${c.name}</div>`}
+    `;
+    el.onclick = () => openInspectModal(c, currentSeriesId);
+    grid.appendChild(el);
+  });
+
+  const sellBtn = document.getElementById('sum-sell-dups-btn');
+  if (dupIds.length > 0) {
+    sellBtn.style.display = 'block';
+    document.getElementById('sum-dup-val').textContent = dupCoins;
+    sellBtn.onclick = () => {
+      let earned = 0, sold = 0;
+      dupIds.forEach(id => {
+        if (state.collection[id] > 1) {
+          state.collection[id] -= 1;
+          const cardObj = getAllCardsFlat().find(x => x.id === id);
+          earned += cardObj ? RARITY_INFO[cardObj.rarity].sell : 15;
+          sold++;
+        }
+      });
+      if (sold > 0) {
+        state.coins += earned; state.dupsSold += sold;
+        saveState(); haptic.success();
+        showToast(`Продано ${sold} дублей за +${earned} 🪙`);
+      }
+      sellBtn.style.display = 'none';
+    };
+  } else {
+    sellBtn.style.display = 'none';
   }
-  saveState(); haptic.impact('medium');
-  showToast('Все 8 карт добавлены в альбом!');
+
+  document.getElementById('summary-layer').classList.add('active');
+}
+
+document.getElementById('sum-done-btn').onclick = () => {
+  haptic.tick();
   resetPack();
 };
+
+function resetPack() {
+  packIsOpen = false; isOpeningAnim = false; tearPct = 0;
+  flapMesh.position.set(0, 0, 0); flapMesh.rotation.set(0, 0, 0);
+  packGroup.position.set(0, 0.08, 0); innerCardMesh.visible = false;
+  document.getElementById('god-rays').classList.remove('burst');
+  document.getElementById('pack-hint').style.opacity = '1';
+  document.getElementById('pack-footer').style.opacity = '1';
+  document.getElementById('pack-footer').style.pointerEvents = 'auto';
+  document.getElementById('stamina-bar').style.opacity = '1';
+  document.getElementById('reveal-layer').classList.remove('active');
+  document.getElementById('summary-layer').classList.remove('active');
+  updateStaminaUI();
+}
+
+// ==================== 3D INSPECTOR MODAL (2-SIDED) ====================
+function openInspectModal(card, seriesId) {
+  haptic.tick();
+  const modal = document.getElementById('inspect-modal');
+  const ic = document.getElementById('inspect-card');
+  ic.classList.remove('flipped-back');
+  ic.style.transform = '';
+  ic.innerHTML = buildTwoSidedCardHTML(card, seriesId);
+
+  let dragging = false;
+  ic.onpointerdown = e => { dragging = true; try { ic.setPointerCapture(e.pointerId); } catch(err){} };
+  ic.onpointermove = e => {
+    if (!dragging || ic.classList.contains('flipped-back')) return;
+    ic.classList.add('tilting');
+    const r = ic.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    ic.style.transform = `rotateX(${(0.5 - y) * 34}deg) rotateY(${(x - 0.5) * 36}deg)`;
+    const holo = ic.querySelector('.holo-layer'), spk = ic.querySelector('.sparkle-layer');
+    if (holo) { holo.style.setProperty('--hx', `${x * 100}%`); holo.style.setProperty('--hy', `${y * 100}%`); }
+    if (spk) { spk.style.setProperty('--hx', `${x * 100}%`); spk.style.setProperty('--hy', `${y * 100}%`); }
+  };
+  const stop = () => { dragging = false; ic.classList.remove('tilting'); if (!ic.classList.contains('flipped-back')) ic.style.transform = ''; };
+  ic.onpointerup = stop; ic.onpointercancel = stop;
+
+  modal.classList.add('active');
+}
+
+document.getElementById('flip-inspect-btn').onclick = () => {
+  haptic.tick();
+  const ic = document.getElementById('inspect-card');
+  ic.style.transform = '';
+  ic.classList.toggle('flipped-back');
+};
+document.getElementById('close-modal-btn').onclick = () => document.getElementById('inspect-modal').classList.remove('active');
 
 // ==================== SERIES, ALBUM, SHOP, MISSIONS ====================
 function renderSeriesTabs(containerId, cb) {
@@ -2024,16 +1912,7 @@ function renderAlbum() {
       slot.innerHTML = c.img
         ? `<div class="slot-qty">x${qty}</div><img class="slot-thumb" src="${c.img}" alt="${c.name}">`
         : `<div class="slot-qty">x${qty}</div><div class="slot-emoji">${c.emoji}</div><div class="slot-name">${c.name}</div>`;
-      slot.onclick = () => {
-        haptic.tick();
-        const modal = document.getElementById('inspect-modal');
-        const ic = document.getElementById('inspect-card');
-        ic.classList.remove('flipped-back');
-        ic.style.transform = '';
-        ic.innerHTML = buildTwoSidedCardHTML(c, currentSeriesId, false, false);
-        attachCardTilt(ic);
-        modal.classList.add('active');
-      };
+      slot.onclick = () => openInspectModal(c, currentSeriesId);
     } else {
       slot.className = 'album-slot';
       slot.innerHTML = `<div class="slot-locked">?</div><div class="slot-name" style="opacity:0.4">${c.num}</div>`;
@@ -2041,14 +1920,6 @@ function renderAlbum() {
     grid.appendChild(slot);
   });
 }
-
-document.getElementById('flip-inspect-btn').onclick = () => {
-  haptic.tick();
-  const ic = document.getElementById('inspect-card');
-  ic.style.transform = '';
-  ic.classList.toggle('flipped-back');
-};
-document.getElementById('close-modal-btn').onclick = () => document.getElementById('inspect-modal').classList.remove('active');
 
 document.getElementById('sell-all-dups-btn').onclick = () => {
   let earned = 0, soldCount = 0;
@@ -2069,21 +1940,21 @@ document.getElementById('sell-all-dups-btn').onclick = () => {
 };
 
 function renderShop() {
-  const dailyReady = Date.now() - state.lastDailyAt >= DAILY_BONUS_COOLDOWN_MS;
+  const dailyReady = Date.now() - state.lastDailyAt >= DAILY_BONUS_MS;
   const items = [
-    { icon: '🎁', title: 'Ежедневный бонус', desc: 'Бесплатные монеты каждые 12 часов', btn: dailyReady ? '+250 🪙' : 'Забрано', style: dailyReady ? 'gold' : 'claimed', action: () => {
-      if (!dailyReady) return showToast('Бонус уже получен, зайди позже!');
-      state.lastDailyAt = Date.now(); state.coins += 250; showToast('+250 🪙 получено!'); renderShop();
+    { icon: '🎁', title: 'Ежедневный подарок', desc: 'Бесплатные песочные часы каждые 12ч', btn: dailyReady ? '+12 ⏳' : 'Забрано', style: dailyReady ? 'gold' : 'claimed', action: () => {
+      if (!dailyReady) return showToast('Подарок уже получен, зайди позже!');
+      state.lastDailyAt = Date.now(); state.hourglasses += 12; showToast('+12 ⏳ получено!'); renderShop();
     }},
-    { icon: '💎', title: 'Обмен монет на кристаллы', desc: 'Обменяй 500 🪙 на 10 💎 для Ультра-паков', btn: '500 🪙', style: '', action: () => {
-      if (state.coins < 500) { haptic.error(); return showToast('Не хватает монет!'); }
-      state.coins -= 500; state.gems += 10; showToast('+10 💎 получено!');
+    { icon: '⏳', title: 'Набор Песочных часов', desc: 'Обменяй 250 🪙 на 12 ⏳ (1 полный пак)', btn: '250 🪙', style: '', action: () => {
+      if (state.coins < 250) { haptic.error(); return showToast('Не хватает монет!'); }
+      state.coins -= 250; state.hourglasses += 12; showToast('+12 ⏳ получено!');
     }},
-    { icon: '✨', title: 'Золотой бустер', desc: 'Гарантия Суперредкой и высокий шанс Ультры', btn: '350 🪙', style: 'gold', action: () => {
+    { icon: '✨', title: 'Золотой бустер', desc: 'Гарантия Суперредкой и высокий шанс Ультры', btn: '300 🪙', style: 'gold', action: () => {
       currentTier = 'gold'; switchTab('packs'); updatePack3DTexture();
       document.querySelectorAll('.tier-btn').forEach(b => b.classList.toggle('active', b.dataset.tier === 'gold'));
     }},
-    { icon: '🔥', title: 'Ультра бустер', desc: 'Гарантированная Ультраредкая карта!', btn: '15 💎', style: '', action: () => {
+    { icon: '🔥', title: 'Ультра бустер', desc: 'Гарантированная Ультраредкая карта!', btn: '18 ⏳', style: '', action: () => {
       currentTier = 'ultra'; switchTab('packs'); updatePack3DTexture();
       document.querySelectorAll('.tier-btn').forEach(b => b.classList.toggle('active', b.dataset.tier === 'ultra'));
     }}
@@ -2100,11 +1971,11 @@ function renderShop() {
 }
 
 const MISSIONS = [
-  { id: 'm_open1', icon: '📦', title: 'Первый бустер', desc: 'Открой 1 пачку карт', target: 1, get: () => state.packsOpened, rewardText: '+150 🪙', reward: () => { state.coins += 150; } },
-  { id: 'm_open5', icon: '🔥', title: 'Коллекционер', desc: 'Открой 5 пачек карт', target: 5, get: () => state.packsOpened, rewardText: '+10 💎', reward: () => { state.gems += 10; } },
-  { id: 'm_uniq20', icon: '📖', title: 'Толстый альбом', desc: 'Собери 20 разных карт', target: 20, get: () => Object.keys(state.collection).length, rewardText: '+400 🪙', reward: () => { state.coins += 400; } },
-  { id: 'm_ultra1', icon: '🌟', title: 'Охотник за Ультрой', desc: 'Выбей 1 Ультраредкую карту', target: 1, get: () => state.ultrasFound, rewardText: '+15 💎', reward: () => { state.gems += 15; } },
-  { id: 'm_sell1', icon: '🪙', title: 'Бизнесмен', desc: 'Продай любой дубликат', target: 1, get: () => state.dupsSold, rewardText: '+120 🪙', reward: () => { state.coins += 120; } }
+  { id: 'm_open1', icon: '📦', title: 'Первый бустер', desc: 'Открой 1 пачку карт', target: 1, get: () => state.packsOpened, rewardText: '+12 ⏳', reward: () => { state.hourglasses += 12; } },
+  { id: 'm_open5', icon: '🔥', title: 'Коллекционер', desc: 'Открой 5 пачек карт', target: 5, get: () => state.packsOpened, rewardText: '+24 ⏳', reward: () => { state.hourglasses += 24; } },
+  { id: 'm_uniq20', icon: '📖', title: 'Толстый альбом', desc: 'Собери 20 разных карт', target: 20, get: () => Object.keys(state.collection).length, rewardText: '+350 🪙', reward: () => { state.coins += 350; } },
+  { id: 'm_ultra1', icon: '🌟', title: 'Охотник за Ультрой', desc: 'Выбей 1 Ультраредкую карту', target: 1, get: () => state.ultrasFound, rewardText: '+18 ⏳', reward: () => { state.hourglasses += 18; } },
+  { id: 'm_sell1', icon: '🪙', title: 'Бизнесмен', desc: 'Продай любой дубликат', target: 1, get: () => state.dupsSold, rewardText: '+6 ⏳', reward: () => { state.hourglasses += 6; } }
 ];
 
 function updateMissionsDot() {
@@ -2132,37 +2003,25 @@ function renderMissions() {
   });
 }
 
-// ==================== ADMIN PANEL (UPLOAD SCANS FROM PHONE) ====================
+// ==================== ADMIN PANEL ====================
 let pendingScanDataUrl = '';
 function updateAdminCount() {
-  const total = Object.values(customCards).reduce((a, b) => a + b.length, 0);
-  document.getElementById('adm-custom-count').textContent = total;
+  document.getElementById('adm-custom-count').textContent = Object.values(customCards).reduce((a, b) => a + b.length, 0);
 }
-
-document.getElementById('open-admin-btn').onclick = () => {
-  haptic.tick(); updateAdminCount();
-  document.getElementById('admin-modal').classList.add('active');
-};
-document.getElementById('close-admin-btn').onclick = () => {
-  document.getElementById('admin-modal').classList.remove('active');
-};
+document.getElementById('open-admin-btn').onclick = () => { haptic.tick(); updateAdminCount(); document.getElementById('admin-modal').classList.add('active'); };
+document.getElementById('close-admin-btn').onclick = () => document.getElementById('admin-modal').classList.remove('active');
 
 document.getElementById('adm-file').addEventListener('change', e => {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      // Auto-compress scan to 360x504 JPEG so localStorage handles many scans fast
-      const c = document.createElement('canvas');
-      c.width = 360; c.height = 504;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(img, 0, 0, 360, 504);
+      const c = document.createElement('canvas'); c.width = 360; c.height = 504;
+      c.getContext('2d').drawImage(img, 0, 0, 360, 504);
       pendingScanDataUrl = c.toDataURL('image/jpeg', 0.82);
       const prev = document.getElementById('adm-preview');
-      prev.src = pendingScanDataUrl;
-      prev.style.display = 'block';
+      prev.src = pendingScanDataUrl; prev.style.display = 'block';
     };
     img.src = ev.target.result;
   };
@@ -2175,40 +2034,22 @@ document.getElementById('adm-add-btn').onclick = () => {
   const rarity = document.getElementById('adm-rarity').value;
   if (!name) return showToast('Введи название карты!');
   if (!pendingScanDataUrl) return showToast('Выбери фото скана!');
-
   const existing = getSeriesCards(seriesId).length;
-  const newCard = {
-    id: 'c_' + Date.now(),
-    num: '#' + String(existing + 1).padStart(3, '0'),
-    name,
-    rarity,
-    img: pendingScanDataUrl
-  };
+  const newCard = { id: 'c_' + Date.now(), num: '#' + String(existing + 1).padStart(3, '0'), name, rarity, img: pendingScanDataUrl };
   if (!customCards[seriesId]) customCards[seriesId] = [];
   customCards[seriesId].push(newCard);
-  try {
-    localStorage.setItem('turbo_custom_cards_v1', JSON.stringify(customCards));
-  } catch (err) {
-    return showToast('Память браузера заполнена — экспортируй JSON!');
-  }
-
-  // Also add 1 copy to collection so you can inspect it immediately in Album
-  state.collection[newCard.id] = 1;
-  saveState();
-  updateAdminCount();
-  document.getElementById('adm-name').value = '';
-  document.getElementById('adm-file').value = '';
-  document.getElementById('adm-preview').style.display = 'none';
-  pendingScanDataUrl = '';
-  haptic.success();
-  showToast(`Скан "${name}" добавлен в серию!`);
+  try { localStorage.setItem('turbo_custom_cards_v1', JSON.stringify(customCards)); }
+  catch (err) { return showToast('Память заполнена — экспортируй JSON!'); }
+  state.collection[newCard.id] = 1; saveState(); updateAdminCount();
+  document.getElementById('adm-name').value = ''; document.getElementById('adm-file').value = '';
+  document.getElementById('adm-preview').style.display = 'none'; pendingScanDataUrl = '';
+  haptic.success(); showToast(`Скан "${name}" добавлен!`);
 };
 
+document.getElementById('adm-give-hours').onclick = () => { state.hourglasses += 24; saveState(); showToast('+24 ⏳'); };
 document.getElementById('adm-give-coins').onclick = () => { state.coins += 1000; saveState(); showToast('+1000 🪙'); };
-document.getElementById('adm-give-gems').onclick = () => { state.gems += 50; saveState(); showToast('+50 💎'); };
 document.getElementById('adm-export-btn').onclick = () => {
-  const json = JSON.stringify(customCards);
-  navigator.clipboard?.writeText(json).then(() => showToast('JSON скопирован в буфер!')).catch(() => showToast('Не удалось скопировать'));
+  navigator.clipboard?.writeText(JSON.stringify(customCards)).then(() => showToast('JSON скопирован!')).catch(() => showToast('Ошибка копирования'));
 };
 
 // ==================== NAVIGATION & FX ====================
@@ -2221,16 +2062,12 @@ function switchTab(tab) {
   if (tab === 'shop') renderShop();
   if (tab === 'missions') renderMissions();
 }
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.onclick = () => { haptic.tick(); switchTab(btn.dataset.tab); };
-});
+document.querySelectorAll('.nav-btn').forEach(btn => btn.onclick = () => { haptic.tick(); switchTab(btn.dataset.tab); });
 
-const fxCanvas = document.getElementById('fx-canvas');
-const fxCtx = fxCanvas.getContext('2d');
+const fxCanvas = document.getElementById('fx-canvas'), fxCtx = fxCanvas.getContext('2d');
 let particles = [], trail = [];
 function resizeFX() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
 window.addEventListener('resize', resizeFX); resizeFX();
-
 function addTrailPoint(x, y) { trail.push({ x, y, life: 1 }); }
 function spawnParticles(x, y, color, count) {
   for (let i = 0; i < count; i++) {
@@ -2244,16 +2081,14 @@ function fxLoop() {
     for (let i = 1; i < trail.length; i++) {
       const p0 = trail[i - 1], p1 = trail[i];
       fxCtx.beginPath(); fxCtx.moveTo(p0.x, p0.y); fxCtx.lineTo(p1.x, p1.y);
-      fxCtx.strokeStyle = `rgba(253, 224, 71, ${p1.life})`;
-      fxCtx.lineWidth = p1.life * 8; fxCtx.lineCap = 'round';
+      fxCtx.strokeStyle = `rgba(253, 224, 71, ${p1.life})`; fxCtx.lineWidth = p1.life * 8; fxCtx.lineCap = 'round';
       fxCtx.shadowColor = '#fbbf24'; fxCtx.shadowBlur = 14; fxCtx.stroke();
     }
     fxCtx.shadowBlur = 0;
   }
   for (let i = trail.length - 1; i >= 0; i--) { trail[i].life -= 0.08; if (trail[i].life <= 0) trail.splice(i, 1); }
   for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.x += p.vx; p.y += p.vy; p.vy += 0.17; p.rot += p.vrot; p.life -= 0.02;
+    const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.17; p.rot += p.vrot; p.life -= 0.02;
     if (p.life <= 0) { particles.splice(i, 1); continue; }
     fxCtx.save(); fxCtx.globalAlpha = p.life; fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
     fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.65); fxCtx.restore();
