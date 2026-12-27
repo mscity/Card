@@ -76,7 +76,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px 6px;
+  padding: 6px 12px 4px;
   gap: 6px;
   z-index: 20;
 }
@@ -93,14 +93,14 @@ body::before {
 }
 
 .avatar-ring {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: linear-gradient(135deg, #fbbf24, #f97316);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 13px;
 }
 
 .lvl-box { display: flex; flex-direction: column; gap: 2px; }
@@ -116,16 +116,16 @@ body::before {
   gap: 4px;
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  padding: 5px 9px;
+  padding: 3px 8px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 800;
   backdrop-filter: blur(12px);
 }
 
 .admin-gear-btn {
-  width: 31px;
-  height: 31px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 1px solid var(--glass-border);
   background: var(--glass);
@@ -143,8 +143,8 @@ body::before {
 
 .series-strip {
   display: flex;
-  gap: 8px;
-  padding: 5px 14px 4px;
+  gap: 6px;
+  padding: 2px 12px 3px;
   overflow-x: auto;
   scrollbar-width: none;
   z-index: 15;
@@ -153,12 +153,12 @@ body::before {
 
 .series-chip {
   flex: 0 0 auto;
-  padding: 7px 13px;
-  border-radius: 12px;
+  padding: 5px 10px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -172,8 +172,8 @@ body::before {
 
 /* ==================== STAMINA BAR (TCG POCKET STYLE) ==================== */
 .stamina-bar-wrap {
-  margin: 2px 14px 0;
-  padding: 6px 12px;
+  margin: 2px 12px 0;
+  padding: 4px 10px;
   border-radius: 12px;
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid rgba(56, 189, 248, 0.22);
@@ -353,18 +353,18 @@ body::before {
 }
 
 .card-stack {
-  width: 254px;
-  height: 396px;
+  width: 246px;
+  height: 410px;
   position: relative;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
+  transform-style: flat;
+  -webkit-transform-style: flat;
 }
 
 .stack-card {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
+  transform-style: flat;
+  -webkit-transform-style: flat;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
   touch-action: none;
   will-change: transform;
@@ -387,8 +387,8 @@ body::before {
 }
 
 .card-3d {
-  width: 254px;
-  height: 396px;
+  width: 246px;
+  height: 410px;
   position: relative;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
@@ -568,8 +568,8 @@ body::before {
 .card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; z-index: 3; }
 .stat-cell {
   background: rgba(0,0,0,0.48); border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 8px; padding: 5px 8px; display: flex; justify-content: space-between;
-  font-size: 11.5px; font-weight: 800;
+  border-radius: 8px; padding: 5px 7px; display: flex; justify-content: space-between; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
 }
 .stat-cell span:first-child { color: var(--muted); font-weight: 600; }
 
@@ -940,7 +940,7 @@ body::before {
       <button class="btn-secondary" id="close-admin-btn" style="padding:7px 14px;">Закрыть</button>
     </div>
     <div class="form-box">
-      <div style="font-weight:800;font-size:14px;color:#fde047;">➕ Добавить карту со своим сканом</div>
+      <div style="font-weight:800;font-size:14px;color:#fde047;">➕ Добавить карту (арт + статы + нарезка 2×2)</div>
       <div>
         <label>Серия</label>
         <select id="adm-series">
@@ -952,21 +952,51 @@ body::before {
       </div>
       <div>
         <label>Название карты</label>
-        <input type="text" id="adm-name" placeholder="Например: Леонардо в броне">
+        <input type="text" id="adm-name" placeholder="Например: Сэнсэй Катана">
       </div>
-      <div>
-        <label>Редкость (голография и фольга)</label>
-        <select id="adm-rarity">
-          <option value="common">Обычная (матовая)</option>
-          <option value="rare">Редкая (синяя фольга)</option>
-          <option value="super">Суперредкая (золотая голограмма + искры)</option>
-          <option value="ultra">Ультраредкая (радужная 3D-призма!)</option>
-        </select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label>Редкость</label>
+          <select id="adm-rarity">
+            <option value="common">Обычная</option>
+            <option value="rare">Редкая</option>
+            <option value="super">Суперредкая</option>
+            <option value="ultra">Ультраредкая</option>
+          </select>
+        </div>
+        <div>
+          <label>Формат</label>
+          <select id="adm-mode">
+            <option value="framed">Арт в рамке + статы</option>
+            <option value="full">Полный скан</option>
+          </select>
+        </div>
       </div>
+
       <div>
-        <label>Скан карты (фото из галереи iPhone)</label>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <label style="margin:0;">Перки / Статы (1–99)</label>
+          <button type="button" id="adm-roll-stats" style="border:none;background:rgba(56,189,248,0.2);color:#7dd3fc;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;">🎲 Авто-статы</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <input type="text" id="adm-s1" placeholder="Сила (напр. 88)" inputmode="numeric" value="85">
+          <input type="text" id="adm-s2" placeholder="Ловкость (напр. 90)" inputmode="numeric" value="82">
+          <input type="text" id="adm-s3" placeholder="Ум (напр. 79)" inputmode="numeric" value="78">
+          <input type="text" id="adm-s4" placeholder="Спец (напр. 92)" inputmode="numeric" value="86">
+        </div>
+      </div>
+
+      <div>
+        <label>Картинка или лист 2×2 (из галереи iPhone)</label>
         <input type="file" id="adm-file" accept="image/*">
-        <img id="adm-preview" class="scan-preview-thumb" alt="preview">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;" id="adm-crop-bar">
+          <button type="button" class="row-btn gold" data-crop="full" style="padding:6px 2px;font-size:10px;">Целиком</button>
+          <button type="button" class="row-btn" data-crop="tl" style="padding:6px 2px;font-size:10px;background:#1e293b;color:#fff;">↖ 1</button>
+          <button type="button" class="row-btn" data-crop="tr" style="padding:6px 2px;font-size:10px;background:#1e293b;color:#fff;">↗ 2</button>
+          <button type="button" class="row-btn" data-crop="bl" style="padding:6px 2px;font-size:10px;background:#1e293b;color:#fff;">↙ 3</button>
+          <button type="button" class="row-btn" data-crop="br" style="padding:6px 2px;font-size:10px;background:#1e293b;color:#fff;">↘ 4</button>
+        </div>
+        <img id="adm-preview" class="scan-preview-thumb" alt="preview" style="margin-top:8px;">
       </div>
       <button class="btn-primary" id="adm-add-btn">Сохранить карту в игру</button>
     </div>
@@ -1630,7 +1660,7 @@ function openPack() {
 }
 
 function buildFrontCardHTML(card, isNew) {
-  if (card.img) {
+  if (card.img && card.artMode === 'full') {
     return `
       <div class="card-side card-face full-scan rarity-${card.rarity}">
         <img class="scan-full-img" src="${card.img}" alt="${card.name}">
@@ -1645,10 +1675,13 @@ function buildFrontCardHTML(card, isNew) {
       </div>
     `;
   }
-  const statsObj = card.stats || { 'Сила': 85, 'Уровень': 90 };
+  const statsObj = card.stats || { 'Сила': 80, 'Ловкость': 78, 'Ум': 75, 'Спец': 82 };
   const powerVal = Math.max(...Object.values(statsObj));
   const statsHTML = Object.entries(statsObj)
     .map(([k, v]) => `<div class="stat-cell"><span>${k}</span><span>${v}</span></div>`).join('');
+  const artContent = card.img
+    ? `<img src="${card.img}" alt="${card.name}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+    : `<div class="card-art-emoji">${card.emoji || '🃏'}</div>`;
   return `
     <div class="card-side card-face rarity-${card.rarity}">
       <div class="card-inner-plate">
@@ -1660,9 +1693,9 @@ function buildFrontCardHTML(card, isNew) {
           <span class="card-num">${card.num}</span>
           <span class="rarity-badge badge-${card.rarity}">${RARITY_INFO[card.rarity].label}</span>
         </div>
-        <div class="card-art-box" style="background:${card.bg || '#1e293b'};box-shadow:inset 0 0 0 2px rgba(255,255,255,0.28);"><div class="card-art-emoji">${card.emoji || '🃏'}</div></div>
+        <div class="card-art-box" style="background:${card.bg || '#1e293b'};box-shadow:inset 0 0 0 2px rgba(255,255,255,0.28);">${artContent}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;z-index:3;padding:0 2px;">
-          <div class="card-name" style="margin:0;text-align:left;font-size:15.5px;">${card.name}</div>
+          <div class="card-name" style="margin:0;text-align:left;font-size:15px;">${card.name}</div>
           <div style="font-size:12px;font-weight:900;color:#fde047;background:rgba(0,0,0,0.55);padding:2px 7px;border-radius:6px;border:1px solid rgba(253,224,71,0.35);">⚡${powerVal}</div>
         </div>
         <div class="card-stats">${statsHTML}</div>
@@ -1712,11 +1745,10 @@ function layoutStack(triggerFX = false) {
     const idx = Number(el.dataset.idx);
     const offset = idx - currentCardIdx;
     if (offset < 0) return; // already flicked away
-    const ty = offset * 7;
-    const tz = -offset * 16;
-    const sc = Math.max(0.84, 1 - offset * 0.025);
+    const ty = offset * 6;
+    const sc = Math.max(0.86, 1 - offset * 0.026);
     el.style.zIndex = 20 - offset;
-    el.style.transform = `translate3d(0px, ${ty}px, ${tz}px) scale(${sc})`;
+    el.style.transform = `perspective(1100px) translate3d(0px, ${ty}px, 0px) scale(${sc})`;
     el.style.pointerEvents = offset === 0 ? 'auto' : 'none';
     if (offset === 0) attachFlickAndHolo(el, idx);
   });
@@ -1767,11 +1799,11 @@ function attachFlickAndHolo(cardEl, idx) {
     if (spk) { spk.style.setProperty('--hx', `${nx * 100}%`); spk.style.setProperty('--hy', `${ny * 100}%`); }
     if (gls) { gls.style.setProperty('--hx', `${nx * 100}%`); gls.style.setProperty('--hy', `${ny * 100}%`); }
 
-    // Combine 3D tilt + physical card drag
-    const rotY = (nx - 0.5) * 26 + dx * 0.06;
-    const rotX = (0.5 - ny) * 22 - dy * 0.05;
-    const rotZ = dx * 0.065;
-    cardEl.style.transform = `translate3d(${dx}px, ${dy}px, 12px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`;
+    // Combine 3D tilt + physical card drag (isolated perspective so zero Z-clipping!)
+    const rotY = (nx - 0.5) * 24 + dx * 0.05;
+    const rotX = (0.5 - ny) * 20 - dy * 0.04;
+    const rotZ = dx * 0.06;
+    cardEl.style.transform = `perspective(1100px) translate3d(${dx}px, ${dy}px, 0px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`;
 
     const zone = Math.floor(nx * 4);
     if (dist > 10 && zone !== lastZone) { lastZone = zone; haptic.tick(); }
@@ -1790,7 +1822,7 @@ function attachFlickAndHolo(cardEl, idx) {
       const flyX = dx === 0 && dy === 0 ? 0 : (dx / dist) * 520;
       const flyY = dx === 0 && dy === 0 ? -620 : (dy / dist) * 520;
       cardEl.classList.add('fly-out');
-      cardEl.style.transform = `translate3d(${flyX}px, ${flyY}px, 40px) rotateZ(${dx * 0.18}deg)`;
+      cardEl.style.transform = `perspective(1100px) translate3d(${flyX}px, ${flyY}px, 0px) rotateZ(${dx * 0.18}deg)`;
       playFlickSound();
       haptic.impact('rigid');
 
@@ -1802,7 +1834,7 @@ function attachFlickAndHolo(cardEl, idx) {
       }
     } else {
       // Snap back onto stack
-      cardEl.style.transform = `translate3d(0px, 0px, 0px) scale(1)`;
+      cardEl.style.transform = `perspective(1100px) translate3d(0px, 0px, 0px) scale(1)`;
     }
   };
 
@@ -2060,12 +2092,86 @@ function renderMissions() {
   });
 }
 
-// ==================== ADMIN PANEL ====================
+// ==================== ADMIN PANEL (2x2 SLICER + STATS + EXTERNAL JSON) ====================
+const SERIES_STAT_NAMES = {
+  mutants:  ['Сила', 'Ловкость', 'Ум', 'Пицца'],
+  arachnid: ['Сила', 'Ловкость', 'Ум', 'Нить'],
+  turbo:    ['Скорость', 'Мощь', 'Разгон', 'Стиль'],
+  mechs:    ['Сила', 'Броня', 'Ум', 'Огонь']
+};
+
+let pendingRawImg = null;
+let pendingCropMode = 'full';
 let pendingScanDataUrl = '';
+
+function rollStatsForRarity(rarity) {
+  const ranges = { common: [55, 82], rare: [72, 91], super: [82, 96], ultra: [90, 99] }[rarity] || [60, 85];
+  const rnd = () => Math.floor(ranges[0] + Math.random() * (ranges[1] - ranges[0] + 1));
+  document.getElementById('adm-s1').value = rnd();
+  document.getElementById('adm-s2').value = rnd();
+  document.getElementById('adm-s3').value = rnd();
+  document.getElementById('adm-s4').value = rnd();
+}
+
+function updateStatPlaceholders() {
+  const names = SERIES_STAT_NAMES[document.getElementById('adm-series').value] || SERIES_STAT_NAMES.mutants;
+  ['adm-s1','adm-s2','adm-s3','adm-s4'].forEach((id, i) => {
+    document.getElementById(id).placeholder = names[i];
+  });
+}
+
+document.getElementById('adm-series').addEventListener('change', updateStatPlaceholders);
+document.getElementById('adm-rarity').addEventListener('change', e => rollStatsForRarity(e.target.value));
+document.getElementById('adm-roll-stats').onclick = () => {
+  haptic.tick();
+  rollStatsForRarity(document.getElementById('adm-rarity').value);
+};
+
+function renderCroppedPreview() {
+  if (!pendingRawImg) return;
+  const img = pendingRawImg;
+  const w = img.width, h = img.height;
+  // Smart crop: if 2x2 sheet, trim outer border & bottom caption strip cleanly
+  let sx = 0, sy = 0, sw = w, sh = h;
+  if (pendingCropMode !== 'full') {
+    const hw = w / 2, hh = h / 2;
+    const padX = hw * 0.08, padTop = hh * 0.05, padBot = hh * 0.12;
+    const col = (pendingCropMode === 'tr' || pendingCropMode === 'br') ? 1 : 0;
+    const row = (pendingCropMode === 'bl' || pendingCropMode === 'br') ? 1 : 0;
+    sx = col * hw + padX;
+    sy = row * hh + padTop;
+    sw = hw - padX * 2;
+    sh = hh - padTop - padBot;
+  }
+  const c = document.createElement('canvas');
+  c.width = 360; c.height = 460;
+  c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, 360, 460);
+  pendingScanDataUrl = c.toDataURL('image/jpeg', 0.84);
+  const prev = document.getElementById('adm-preview');
+  prev.src = pendingScanDataUrl; prev.style.display = 'block';
+}
+
+document.querySelectorAll('#adm-crop-bar button').forEach(btn => {
+  btn.onclick = () => {
+    haptic.tick();
+    pendingCropMode = btn.dataset.crop;
+    document.querySelectorAll('#adm-crop-bar button').forEach(b => {
+      const act = b.dataset.crop === pendingCropMode;
+      b.className = act ? 'row-btn gold' : 'row-btn';
+      b.style.background = act ? '' : '#1e293b';
+      b.style.color = act ? '#070b14' : '#fff';
+    });
+    renderCroppedPreview();
+  };
+});
+
 function updateAdminCount() {
   document.getElementById('adm-custom-count').textContent = Object.values(customCards).reduce((a, b) => a + b.length, 0);
 }
-document.getElementById('open-admin-btn').onclick = () => { haptic.tick(); updateAdminCount(); document.getElementById('admin-modal').classList.add('active'); };
+document.getElementById('open-admin-btn').onclick = () => {
+  haptic.tick(); updateAdminCount(); updateStatPlaceholders();
+  document.getElementById('admin-modal').classList.add('active');
+};
 document.getElementById('close-admin-btn').onclick = () => document.getElementById('admin-modal').classList.remove('active');
 
 document.getElementById('adm-file').addEventListener('change', e => {
@@ -2073,13 +2179,7 @@ document.getElementById('adm-file').addEventListener('change', e => {
   const reader = new FileReader();
   reader.onload = ev => {
     const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = 360; c.height = 504;
-      c.getContext('2d').drawImage(img, 0, 0, 360, 504);
-      pendingScanDataUrl = c.toDataURL('image/jpeg', 0.82);
-      const prev = document.getElementById('adm-preview');
-      prev.src = pendingScanDataUrl; prev.style.display = 'block';
-    };
+    img.onload = () => { pendingRawImg = img; renderCroppedPreview(); };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
@@ -2089,19 +2189,47 @@ document.getElementById('adm-add-btn').onclick = () => {
   const seriesId = document.getElementById('adm-series').value;
   const name = document.getElementById('adm-name').value.trim();
   const rarity = document.getElementById('adm-rarity').value;
+  const artMode = document.getElementById('adm-mode').value;
   if (!name) return showToast('Введи название карты!');
-  if (!pendingScanDataUrl) return showToast('Выбери фото скана!');
+  if (!pendingScanDataUrl) return showToast('Выбери картинку!');
+
+  const sNames = SERIES_STAT_NAMES[seriesId] || SERIES_STAT_NAMES.mutants;
+  const clampStat = id => Math.max(1, Math.min(99, parseInt(document.getElementById(id).value, 10) || 75));
+  const stats = {};
+  stats[sNames[0]] = clampStat('adm-s1');
+  stats[sNames[1]] = clampStat('adm-s2');
+  stats[sNames[2]] = clampStat('adm-s3');
+  stats[sNames[3]] = clampStat('adm-s4');
+
   const existing = getSeriesCards(seriesId).length;
-  const newCard = { id: 'c_' + Date.now(), num: '#' + String(existing + 1).padStart(3, '0'), name, rarity, img: pendingScanDataUrl };
+  const newCard = {
+    id: 'c_' + Date.now(),
+    num: '#' + String(existing + 1).padStart(3, '0'),
+    name,
+    rarity,
+    artMode,
+    stats,
+    img: pendingScanDataUrl
+  };
   if (!customCards[seriesId]) customCards[seriesId] = [];
   customCards[seriesId].push(newCard);
   try { localStorage.setItem('turbo_custom_cards_v1', JSON.stringify(customCards)); }
-  catch (err) { return showToast('Память заполнена — экспортируй JSON!'); }
+  catch (err) { return showToast('Память заполнена — используй Python-скрипт и cards.json!'); }
   state.collection[newCard.id] = 1; saveState(); updateAdminCount();
-  document.getElementById('adm-name').value = ''; document.getElementById('adm-file').value = '';
-  document.getElementById('adm-preview').style.display = 'none'; pendingScanDataUrl = '';
-  haptic.success(); showToast(`Скан "${name}" добавлен!`);
+  document.getElementById('adm-name').value = '';
+  haptic.success(); showToast(`Карта "${name}" добавлена со статами!`);
 };
+
+// Auto-load external cards.json from GitHub if present (supports 400+ cards!)
+fetch('cards.json').then(r => r.ok ? r.json() : null).then(ext => {
+  if (!ext) return;
+  Object.keys(ext).forEach(sId => {
+    if (BASE_CARDS_DB[sId] && Array.isArray(ext[sId]) && ext[sId].length > 0) {
+      BASE_CARDS_DB[sId] = ext[sId];
+    }
+  });
+  renderAlbum();
+}).catch(() => {});
 
 document.getElementById('adm-give-hours').onclick = () => { state.hourglasses += 24; saveState(); showToast('+24 ⏳'); };
 document.getElementById('adm-give-coins').onclick = () => { state.coins += 1000; saveState(); showToast('+1000 🪙'); };
