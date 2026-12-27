@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Киоск 2000-х — 3D Паки Карточек</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0b0e17;
+    --surface: #151b2b;
+    --surface-2: #1f2840;
+    --text: #f3f6ff;
+    --muted: #8a96b5;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --common: #94a3b8;
+    --rare: #38bdf8;
+    --super: #f59e0b;
+    --ultra: #e879f9;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 20%, #1a2340 0%, #0b0e17 75%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  }
+
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 8px;
+    z-index: 20;
+  }
+
+  .brand {
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    background: linear-gradient(90deg, #fff, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Main View */
+  .view {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+  }
+  .view.active {
+    display: flex;
+  }
+
+  /* Series Selector */
+  .series-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 4px 16px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    z-index: 15;
+  }
+  .series-tabs::-webkit-scrollbar { display: none; }
+
+  .series-chip {
+    flex: 0 0 auto;
+    padding: 7px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .series-chip.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+  }
+
+  /* Pack Stage */
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    perspective: 1100px;
+    touch-action: none;
+  }
+
+  .hint-text {
+    position: absolute;
+    top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    pointer-events: none;
+    animation: pulseHint 2s infinite;
+  }
+  @keyframes pulseHint {
+    0%, 100% { opacity: 0.55; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-2px); }
+  }
+
+  /* 3D Booster Pack */
+  .pack-wrapper {
+    width: 245px;
+    height: 365px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.12s ease-out;
+    cursor: grab;
+  }
+  .pack-wrapper.opening {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  }
+
+  .pack-body {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 25px 50px rgba(0, 0, 0, 0.65),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    transform-style: preserve-3d;
+  }
+
+  /* Foil crimp top & bottom */
+  .crimp-top, .crimp-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.22) 0px,
+      rgba(255,255,255,0.22) 3px,
+      rgba(0,0,0,0.35) 3px,
+      rgba(0,0,0,0.35) 6px
+    );
+    z-index: 5;
+  }
+  .crimp-top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.25); }
+  .crimp-bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,0.25); }
+
+  /* Tearable top strip */
+  .pack-top-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    z-index: 10;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.55);
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(0,0,0,0.1));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6px;
+    transform-origin: left center;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+  .pack-top-strip.torn {
+    transform: translate(140px, -60px) rotate(28deg);
+    opacity: 0;
+  }
+
+  .tear-progress-bar {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #fde047, #f472b6);
+    box-shadow: 0 0 12px #fde047;
+    border-radius: 2px;
+  }
+
+  .pack-art {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 58px 18px 30px;
+    text-align: center;
+  }
+
+  .pack-emoji {
+    font-size: 76px;
+    filter: drop-shadow(0 12px 20px rgba(0,0,0,0.5));
+    margin-bottom: 10px;
+  }
+
+  .pack-title {
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.05;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    margin-bottom: 6px;
+  }
+
+  .pack-sub {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.9;
+    background: rgba(0,0,0,0.45);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .pack-count-badge {
+    position: absolute;
+    bottom: 32px;
+    right: 14px;
+    background: #fbbf24;
+    color: #111827;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  /* Foil dynamic glare on pack */
+  .pack-foil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.35) 45%,
+      rgba(255, 255, 255, 0.08) 55%,
+      transparent 75%
+    );
+    background-size: 220% 220%;
+    background-position: var(--glare-x, 50%) var(--glare-y, 50%);
+    mix-blend-mode: overlay;
+    z-index: 6;
+  }
+
+  /* Pack Series Themes */
+  .theme-tmnt { background: linear-gradient(155deg, #14532d 0%, #16a34a 45%, #052e16 100%); }
+  .theme-spider { background: linear-gradient(155deg, #7f1d1d 0%, #dc2626 48%, #1e3a8a 100%); }
+  .theme-cars { background: linear-gradient(155deg, #1e1b4b 0%, #ea580c 50%, #0f172a 100%); }
+  .theme-tf { background: linear-gradient(155deg, #312e81 0%, #0284c7 48%, #111827 100%); }
+
+  /* Card Reveal Overlay */
+  .reveal-layer {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    perspective: 1200px;
+  }
+  .reveal-layer.active {
+    display: flex;
+  }
+
+  .card-counter {
+    position: absolute;
+    top: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    background: rgba(15, 23, 42, 0.75);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* 3D Collectible Card */
+  .card-3d {
+    width: 268px;
+    height: 382px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.12s ease-out;
+    cursor: pointer;
+  }
+  .card-3d.pop-in {
+    animation: cardPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes cardPop {
+    0% { transform: scale(0.55) translateY(90px) rotateY(180deg); opacity: 0; }
+    100% { transform: scale(1) translateY(0) rotateY(0deg); opacity: 1; }
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #141a29;
+    border: 3px solid var(--common);
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.7);
+  }
+
+  .card-face.rarity-common { border-color: #94a3b8; }
+  .card-face.rarity-rare {
+    border-color: #38bdf8;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.45), 0 22px 45px rgba(0,0,0,0.7);
+  }
+  .card-face.rarity-super {
+    border-color: #fbbf24;
+    box-shadow: 0 0 34px rgba(251, 191, 36, 0.55), 0 22px 45px rgba(0,0,0,0.7);
+  }
+  .card-face.rarity-ultra {
+    border-color: #f0abfc;
+    box-shadow: 0 0 42px rgba(232, 121, 249, 0.7), 0 22px 45px rgba(0,0,0,0.75);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    z-index: 3;
+  }
+
+  .card-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.75);
+    background: rgba(0,0,0,0.45);
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+
+  .rarity-badge {
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: #0b0e17;
+  }
+  .badge-common { background: #cbd5e1; }
+  .badge-rare { background: #38bdf8; }
+  .badge-super { background: #fbbf24; }
+  .badge-ultra {
+    background: linear-gradient(90deg, #f472b6, #fde047, #38bdf8);
+  }
+
+  .card-art-box {
+    flex: 1;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.16), rgba(0,0,0,0.55));
+    border: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 10px;
+    z-index: 2;
+  }
+  .card-art-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card-art-emoji {
+    font-size: 84px;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.55));
+  }
+
+  .card-name {
+    font-size: 17px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 8px;
+    z-index: 3;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  .card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    z-index: 3;
+  }
+
+  .stat-cell {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 5px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .stat-cell span:first-child { color: var(--muted); font-size: 11px; }
+  .stat-cell span:last-child { color: #fff; }
+
+  /* Holographic Foil Overlay */
+  .holo-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    mix-blend-mode: color-dodge;
+    background:
+      linear-gradient(
+        125deg,
+        transparent 15%,
+        rgba(255, 0, 128, 0.55) 32%,
+        rgba(255, 230, 0, 0.6) 48%,
+        rgba(0, 255, 255, 0.6) 64%,
+        transparent 82%
+      );
+    background-size: 240% 240%;
+    background-position: var(--holo-x, 50%) var(--holo-y, 50%);
+  }
+  .card-face.rarity-rare .holo-layer { opacity: 0.35; }
+  .card-face.rarity-super .holo-layer { opacity: 0.6; }
+  .card-face.rarity-ultra .holo-layer { opacity: 0.88; }
+
+  .new-pill {
+    position: absolute;
+    top: 46px;
+    left: 18px;
+    z-index: 6;
+    background: #22c55e;
+    color: #052e16;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 3px 7px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+
+  .reveal-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #0b0e17;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  /* Album View */
+  .album-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 16px 20px;
+  }
+
+  .album-progress {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .album-slot {
+    aspect-ratio: 0.72;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed rgba(255,255,255,0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    text-align: center;
+    position: relative;
+  }
+  .album-slot.owned {
+    border-style: solid;
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .album-slot.owned.r-rare { border-color: var(--rare); }
+  .album-slot.owned.r-super { border-color: var(--super); }
+  .album-slot.owned.r-ultra { border-color: var(--ultra); box-shadow: 0 0 12px rgba(232,121,249,0.3); }
+
+  .slot-emoji { font-size: 32px; margin-bottom: 4px; }
+  .slot-name { font-size: 10px; font-weight: 700; line-height: 1.15; }
+  .slot-qty {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0,0,0,0.7);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 6px;
+  }
+  .slot-locked { font-size: 18px; opacity: 0.3; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 16px calc(10px + var(--safe-bottom));
+    background: rgba(15, 20, 34, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    z-index: 25;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    border-radius: 14px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .nav-btn.active {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #fff;
+  }
+
+  /* Particles Canvas */
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+  }
+
+  /* Inspector Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 15, 0.88);
+    backdrop-filter: blur(10px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    perspective: 1200px;
+  }
+  .modal.active { display: flex; }
+</style>
+</head>
+<body>
+<canvas id="fx-canvas"></canvas>
+
+<div id="app">
+  <div class="topbar">
+    <div class="brand">КИОСК 2000-х</div>
+    <div class="stats-bar">
+      <div class="pill">🃏 <span id="total-owned">0</span></div>
+      <div class="pill">📦 <span id="packs-opened">0</span></div>
+    </div>
+  </div>
+
+  <!-- PACKS VIEW -->
+  <div id="view-packs" class="view active">
+    <div class="series-tabs" id="pack-series-tabs"></div>
+
+    <div class="stage" id="pack-stage">
+      <div class="hint-text" id="pack-hint">Свайпни по верху пака, чтобы порвать →</div>
+
+      <div class="pack-wrapper" id="pack-wrapper">
+        <div class="pack-body theme-tmnt" id="pack-body">
+          <div class="crimp-top"></div>
+          <div class="pack-top-strip" id="pack-top-strip">
+            <div class="tear-progress-bar" id="tear-progress"></div>
+          </div>
+          <div class="pack-art">
+            <div class="pack-emoji" id="pack-emoji">🐢</div>
+            <div class="pack-title" id="pack-title">Черепашки-ниндзя</div>
+            <div class="pack-sub" id="pack-sub">Боевая четверка</div>
+          </div>
+          <div class="pack-count-badge">8 КАРТ</div>
+          <div class="crimp-bottom"></div>
+          <div class="pack-foil" id="pack-foil"></div>
+        </div>
+      </div>
+
+      <!-- Card Reveal Layer -->
+      <div class="reveal-layer" id="reveal-layer">
+        <div class="card-counter" id="card-counter">Карта 1 из 8</div>
+        <div class="card-3d" id="reveal-card"></div>
+        <div class="reveal-actions">
+          <button class="btn" id="next-card-btn">Следующая карта →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALBUM VIEW -->
+  <div id="view-album" class="view">
+    <div class="series-tabs" id="album-series-tabs"></div>
+    <div class="album-scroll">
+      <div class="album-progress" id="album-progress"></div>
+      <div class="album-grid" id="album-grid"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-tab="packs">📦 Паки</button>
+    <button class="nav-btn" data-tab="album">📖 Альбом</button>
+  </div>
+</div>
+
+<!-- INSPECTOR MODAL -->
+<div class="modal" id="inspect-modal">
+  <div class="card-3d" id="inspect-card"></div>
+  <div class="reveal-actions">
+    <button class="btn btn-secondary" id="close-modal-btn">Закрыть</button>
+  </div>
+</div>
+
+<script>
+// ==================== TELEGRAM SDK + HAPTICS ====================
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  try { tg.setHeaderColor('#0b0e17'); tg.setBackgroundColor('#0b0e17'); } catch(e) {}
+}
+
+const haptic = {
+  tick() { try { tg?.HapticFeedback?.selectionChanged(); } catch(e) {} },
+  impact(style = 'medium') { try { tg?.HapticFeedback?.impactOccurred(style); } catch(e) {} },
+  success() { try { tg?.HapticFeedback?.notificationOccurred('success'); } catch(e) {} }
+};
+
+// ==================== WEB AUDIO SYNTH (CRINKLE & CHIME) ====================
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTearTick() {
+  initAudio();
+  if (!audioCtx) return;
+  const bufferSize = audioCtx.sampleRate * 0.04;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = buffer;
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = 2600 + Math.random() * 900;
+  const gain = audioCtx.createGain();
+  gain.gain.value = 0.14;
+  noise.connect(filter).connect(gain).connect(audioCtx.destination);
+  noise.start();
+}
+
+function playRaritySound(rarity) {
+  initAudio();
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const freqs = { common: 320, rare: 523.25, super: 659.25, ultra: 880 };
+  osc.type = rarity === 'ultra' ? 'triangle' : 'sine';
+  osc.frequency.setValueAtTime(freqs[rarity] || 320, audioCtx.currentTime);
+  if (rarity === 'ultra' || rarity === 'super') {
+    osc.frequency.exponentialRampToValueAtTime(freqs[rarity] * 1.5, audioCtx.currentTime + 0.22);
+  }
+  gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.32);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.34);
+}
+
+// ==================== SERIES & CARDS DATABASE ====================
+// Чтобы вставить свои отсканированные карты, просто добавь поле img: "cards/tmnt/001.jpg"
+const SERIES = [
+  { id: 'tmnt', name: 'Черепашки-ниндзя', sub: 'Боевая четверка', emoji: '🐢', theme: 'theme-tmnt', packSize: 8 },
+  { id: 'spider', name: 'Человек-паук', sub: 'Герои и злодеи', emoji: '🕷️', theme: 'theme-spider', packSize: 8 },
+  { id: 'cars', name: 'Супергонки', sub: 'Легенды 2000-х', emoji: '🏎️', theme: 'theme-cars', packSize: 8 },
+  { id: 'tf', name: 'Трансформеры', sub: 'Битва за Землю', emoji: '🤖', theme: 'theme-tf', packSize: 8 }
+];
+
+const CARDS_DB = {
+  tmnt: [
+    { id: 'tmnt_01', num: '#001', name: 'Леонардо', emoji: '⚔️', rarity: 'super', stats: { 'Сила': 88, 'Ловкость': 92, 'Интеллект': 90, 'Мастерство': 95 } },
+    { id: 'tmnt_02', num: '#002', name: 'Рафаэль', emoji: '🔱', rarity: 'rare', stats: { 'Сила': 95, 'Ловкость': 85, 'Интеллект': 78, 'Мастерство': 89 } },
+    { id: 'tmnt_03', num: '#003', name: 'Донателло', emoji: '🥢', rarity: 'rare', stats: { 'Сила': 80, 'Ловкость': 86, 'Интеллект': 99, 'Мастерство': 88 } },
+    { id: 'tmnt_04', num: '#004', name: 'Микеланджело', emoji: '🍕', rarity: 'common', stats: { 'Сила': 82, 'Ловкость': 96, 'Интеллект': 74, 'Мастерство': 84 } },
+    { id: 'tmnt_05', num: '#005', name: 'Мастер Сплинтер', emoji: '🐀', rarity: 'super', stats: { 'Сила': 84, 'Ловкость': 91, 'Интеллект': 97, 'Мастерство': 99 } },
+    { id: 'tmnt_06', num: '#006', name: 'Шреддер (Ультра)', emoji: '🥷', rarity: 'ultra', stats: { 'Сила': 99, 'Ловкость': 94, 'Интеллект': 95, 'Мастерство': 98 } },
+    { id: 'tmnt_07', num: '#007', name: 'Кейси Джонс', emoji: '🏒', rarity: 'common', stats: { 'Сила': 84, 'Ловкость': 79, 'Интеллект': 70, 'Мастерство': 77 } },
+    { id: 'tmnt_08', num: '#008', name: 'Эйприл О’Нил', emoji: '🎥', rarity: 'common', stats: { 'Сила': 62, 'Ловкость': 76, 'Интеллект': 91, 'Мастерство': 72 } },
+    { id: 'tmnt_09', num: '#009', name: 'Ниндзя клана Фут', emoji: '🌑', rarity: 'common', stats: { 'Сила': 68, 'Ловкость': 75, 'Интеллект': 60, 'Мастерство': 70 } },
+    { id: 'tmnt_10', num: '#010', name: 'Крэнг в экзокостюме', emoji: '🧠', rarity: 'rare', stats: { 'Сила': 91, 'Ловкость': 64, 'Интеллект': 98, 'Мастерство': 82 } },
+    { id: 'tmnt_11', num: '#011', name: 'Бибоп', emoji: '🐗', rarity: 'common', stats: { 'Сила': 86, 'Ловкость': 58, 'Интеллект': 45, 'Мастерство': 60 } },
+    { id: 'tmnt_12', num: '#012', name: 'Рокстеди', emoji: '🦏', rarity: 'common', stats: { 'Сила': 89, 'Ловкость': 55, 'Интеллект': 44, 'Мастерство': 61 } }
+  ],
+  spider: [
+    { id: 'sp_01', num: '#001', name: 'Человек-паук', emoji: '🕷️', rarity: 'super', stats: { 'Сила': 89, 'Ловкость': 98, 'Интеллект': 94, 'Паутина': 96 } },
+    { id: 'sp_02', num: '#002', name: 'Симбиот Веном', emoji: '🖤', rarity: 'ultra', stats: { 'Сила': 98, 'Ловкость': 92, 'Интеллект': 85, 'Паутина': 99 } },
+    { id: 'sp_03', num: '#003', name: 'Зеленый Гоблин', emoji: '🎃', rarity: 'super', stats: { 'Сила': 87, 'Ловкость': 90, 'Интеллект': 93, 'Паутина': 80 } },
+    { id: 'sp_04', num: '#004', name: 'Доктор Осьминог', emoji: '🐙', rarity: 'rare', stats: { 'Сила': 90, 'Ловкость': 82, 'Интеллект': 97, 'Паутина': 78 } },
+    { id: 'sp_05', num: '#005', name: 'Песочный человек', emoji: '⏳', rarity: 'rare', stats: { 'Сила': 92, 'Ловкость': 74, 'Интеллект': 68, 'Паутина': 70 } },
+    { id: 'sp_06', num: '#006', name: 'Электро', emoji: '⚡', rarity: 'rare', stats: { 'Сила': 85, 'Ловкость': 88, 'Интеллект': 72, 'Паутина': 84 } },
+    { id: 'sp_07', num: '#007', name: 'Носорог', emoji: '🦏', rarity: 'common', stats: { 'Сила': 94, 'Ловкость': 55, 'Интеллект': 50, 'Паутина': 40 } },
+    { id: 'sp_08', num: '#008', name: 'Стервятник', emoji: '🦅', rarity: 'common', stats: { 'Сила': 72, 'Ловкость': 86, 'Интеллект': 84, 'Паутина': 65 } },
+    { id: 'sp_09', num: '#009', name: 'Шокер', emoji: '💥', rarity: 'common', stats: { 'Сила': 76, 'Ловкость': 73, 'Интеллект': 70, 'Паутина': 60 } },
+    { id: 'sp_10', num: '#010', name: 'Дж. Джона Джеймсон', emoji: '📰', rarity: 'common', stats: { 'Сила': 45, 'Ловкость': 50, 'Интеллект': 82, 'Паутина': 99 } }
+  ],
+  cars: [
+    { id: 'car_01', num: '#001', name: 'Bugatti Veyron 16.4', emoji: '🏁', rarity: 'ultra', stats: { 'Скорость': 99, 'Мощность': 99, 'Разгон': 98, 'Стиль': 97 } },
+    { id: 'car_02', num: '#002', name: 'Lamborghini Murcielago', emoji: '🐂', rarity: 'super', stats: { 'Скорость': 95, 'Мощность': 94, 'Разгон': 93, 'Стиль': 98 } },
+    { id: 'car_03', num: '#003', name: 'Nissan Skyline GT-R R34', emoji: '🇯🇵', rarity: 'super', stats: { 'Скорость': 90, 'Мощность': 88, 'Разгон': 91, 'Стиль': 99 } },
+    { id: 'car_04', num: '#004', name: 'BMW M3 GTR', emoji: '🔵', rarity: 'rare', stats: { 'Скорость': 91, 'Мощность': 89, 'Разгон': 90, 'Стиль': 96 } },
+    { id: 'car_05', num: '#005', name: 'Porsche Carrera GT', emoji: '🏎️', rarity: 'rare', stats: { 'Скорость': 94, 'Мощность': 92, 'Разгон': 92, 'Стиль': 93 } },
+    { id: 'car_06', num: '#006', name: 'Mitsubishi Lancer Evo IX', emoji: '🔴', rarity: 'common', stats: { 'Скорость': 84, 'Мощность': 82, 'Разгон': 86, 'Стиль': 88 } },
+    { id: 'car_07', num: '#007', name: 'Subaru Impreza WRX', emoji: '⭐', rarity: 'common', stats: { 'Скорость': 83, 'Мощность': 81, 'Разгон': 85, 'Стиль': 87 } },
+    { id: 'car_08', num: '#008', name: 'Mazda RX-7', emoji: '🔥', rarity: 'common', stats: { 'Скорость': 85, 'Мощность': 80, 'Разгон': 84, 'Стиль': 92 } },
+    { id: 'car_09', num: '#009', name: 'Dodge Viper SRT-10', emoji: '🐍', rarity: 'rare', stats: { 'Скорость': 92, 'Мощность': 93, 'Разгон': 90, 'Стиль': 91 } },
+    { id: 'car_10', num: '#010', name: 'Ford Mustang GT', emoji: '🐎', rarity: 'common', stats: { 'Скорость': 82, 'Мощность': 84, 'Разгон': 81, 'Стиль': 89 } }
+  ],
+  tf: [
+    { id: 'tf_01', num: '#001', name: 'Оптимус Прайм', emoji: '🚛', rarity: 'ultra', stats: { 'Сила': 99, 'Броня': 97, 'Интеллект': 96, 'Огонь': 95 } },
+    { id: 'tf_02', num: '#002', name: 'Мегатрон', emoji: '🛸', rarity: 'super', stats: { 'Сила': 98, 'Броня': 95, 'Интеллект': 94, 'Огонь': 97 } },
+    { id: 'tf_03', num: '#003', name: 'Бамблби', emoji: '🐝', rarity: 'super', stats: { 'Сила': 84, 'Броня': 82, 'Интеллект': 88, 'Огонь': 86 } },
+    { id: 'tf_04', num: '#004', name: 'Старскрим', emoji: '✈️', rarity: 'rare', stats: { 'Сила': 86, 'Броня': 80, 'Интеллект': 87, 'Огонь': 91 } },
+    { id: 'tf_05', num: '#005', name: 'Айронхайд', emoji: '🔫', rarity: 'rare', stats: { 'Сила': 92, 'Броня': 93, 'Интеллект': 80, 'Огонь': 94 } },
+    { id: 'tf_06', num: '#006', name: 'Рэтчет', emoji: '🚑', rarity: 'common', stats: { 'Сила': 76, 'Броня': 82, 'Интеллект': 95, 'Огонь': 74 } },
+    { id: 'tf_07', num: '#007', name: 'Джаз', emoji: '🎵', rarity: 'common', stats: { 'Сила': 79, 'Броня': 77, 'Интеллект': 84, 'Огонь': 80 } },
+    { id: 'tf_08', num: '#008', name: 'Баррикейд', emoji: '🚓', rarity: 'common', stats: { 'Сила': 81, 'Броня': 80, 'Интеллект': 78, 'Огонь': 82 } },
+    { id: 'tf_09', num: '#009', name: 'Блэкаут', emoji: '🚁', rarity: 'rare', stats: { 'Сила': 91, 'Броня': 90, 'Интеллект': 76, 'Огонь': 92 } },
+    { id: 'tf_10', num: '#010', name: 'Скорпонок', emoji: '🦂', rarity: 'common', stats: { 'Сила': 83, 'Броня': 85, 'Интеллект': 55, 'Огонь': 79 } }
+  ]
+};
+
+const RARITY_LABELS = {
+  common: 'Обычная',
+  rare: 'Редкая',
+  super: 'Суперредкая',
+  ultra: 'Ультраредкая'
+};
+
+// ==================== STATE & STORAGE ====================
+let state = JSON.parse(localStorage.getItem('kiosk2000_state') || 'null') || {
+  collection: {},
+  packsOpened: 0
+};
+function saveState() {
+  localStorage.setItem('kiosk2000_state', JSON.stringify(state));
+  updateTopStats();
+}
+
+let currentSeriesId = 'tmnt';
+let currentPackCards = [];
+let currentCardIdx = 0;
+
+// ==================== UI INIT ====================
+function updateTopStats() {
+  const uniqueCount = Object.keys(state.collection).length;
+  document.getElementById('total-owned').textContent = uniqueCount;
+  document.getElementById('packs-opened').textContent = state.packsOpened;
+}
+
+function renderSeriesTabs(containerId, onSelect) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  SERIES.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'series-chip' + (s.id === currentSeriesId ? ' active' : '');
+    btn.textContent = `${s.emoji} ${s.name}`;
+    btn.onclick = () => {
+      haptic.tick();
+      currentSeriesId = s.id;
+      onSelect();
+      renderSeriesTabs('pack-series-tabs', updatePackVisual);
+      renderSeriesTabs('album-series-tabs', renderAlbum);
+    };
+    el.appendChild(btn);
+  });
+}
+
+function updatePackVisual() {
+  const s = SERIES.find(x => x.id === currentSeriesId);
+  const body = document.getElementById('pack-body');
+  body.className = 'pack-body ' + s.theme;
+  document.getElementById('pack-emoji').textContent = s.emoji;
+  document.getElementById('pack-title').textContent = s.name;
+  document.getElementById('pack-sub').textContent = s.sub;
+  resetPack();
+}
+
+// ==================== 3D TILT & TEAR GESTURE ====================
+const packWrapper = document.getElementById('pack-wrapper');
+const packTopStrip = document.getElementById('pack-top-strip');
+const tearProgress = document.getElementById('tear-progress');
+const packFoil = document.getElementById('pack-foil');
+
+let isTearing = false;
+let tearStartX = 0;
+let lastTickStep = 0;
+let packIsOpen = false;
+
+function handlePackMove(clientX, clientY) {
+  if (packIsOpen) return;
+  const rect = packWrapper.getBoundingClientRect();
+  const x = (clientX - rect.left) / rect.width;
+  const y = (clientY - rect.top) / rect.height;
+  const rotY = (x - 0.5) * 26;
+  const rotX = (0.5 - y) * 22;
+  packWrapper.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  packFoil.style.setProperty('--glare-x', `${x * 100}%`);
+  packFoil.style.setProperty('--glare-y', `${y * 100}%`);
+}
+
+packWrapper.addEventListener('pointerdown', (e) => {
+  if (packIsOpen) return;
+  initAudio();
+  const rect = packWrapper.getBoundingClientRect();
+  const relY = e.clientY - rect.top;
+  if (relY < 95) {
+    isTearing = true;
+    tearStartX = e.clientX;
+    lastTickStep = 0;
+    packWrapper.setPointerCapture(e.pointerId);
+  }
+});
+
+packWrapper.addEventListener('pointermove', (e) => {
+  handlePackMove(e.clientX, e.clientY);
+  if (!isTearing || packIsOpen) return;
+  const dx = Math.max(0, e.clientX - tearStartX);
+  const pct = Math.min(100, (dx / 170) * 100);
+  tearProgress.style.width = pct + '%';
+
+  const step = Math.floor(pct / 12);
+  if (step > lastTickStep) {
+    lastTickStep = step;
+    haptic.tick();
+    playTearTick();
+  }
+
+  if (pct >= 100) {
+    isTearing = false;
+    openPack();
+  }
+});
+
+packWrapper.addEventListener('pointerup', () => {
+  if (!packIsOpen) {
+    isTearing = false;
+    tearProgress.style.width = '0%';
+    packWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  }
+});
+
+// ==================== PACK GENERATION (AUTHENTIC 8 CARDS) ====================
+function generatePack(seriesId) {
+  const pool = CARDS_DB[seriesId];
+  const byRarity = {
+    common: pool.filter(c => c.rarity === 'common'),
+    rare: pool.filter(c => c.rarity === 'rare'),
+    super: pool.filter(c => c.rarity === 'super'),
+    ultra: pool.filter(c => c.rarity === 'ultra')
+  };
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)] || pool[0];
+
+  const pack = [];
+  // 5 обычных
+  for (let i = 0; i < 5; i++) pack.push(pick(byRarity.common));
+  // 2 редкие (или шанс на супер)
+  for (let i = 0; i < 2; i++) {
+    pack.push(Math.random() < 0.25 ? pick(byRarity.super) : pick(byRarity.rare));
+  }
+  // 8-я карта (финальная интрига: гарантированно Редкая+, высокий шанс на Супер/Ультра)
+  const roll = Math.random();
+  if (roll < 0.18 && byRarity.ultra.length) pack.push(pick(byRarity.ultra));
+  else if (roll < 0.58 && byRarity.super.length) pack.push(pick(byRarity.super));
+  else pack.push(pick(byRarity.rare));
+
+  return pack;
+}
+
+function openPack() {
+  packIsOpen = true;
+  haptic.impact('heavy');
+  packTopStrip.classList.add('torn');
+  spawnParticles(window.innerWidth / 2, window.innerHeight / 2 - 80, '#fde047', 42);
+
+  state.packsOpened += 1;
+  currentPackCards = generatePack(currentSeriesId);
+  currentCardIdx = 0;
+
+  setTimeout(() => {
+    packWrapper.classList.add('opening');
+    packWrapper.style.transform = 'translateY(120px) scale(0.85)';
+    packWrapper.style.opacity = '0';
+    document.getElementById('pack-hint').style.opacity = '0';
+
+    setTimeout(() => {
+      document.getElementById('reveal-layer').classList.add('active');
+      showRevealCard(0);
+    }, 260);
+  }, 240);
+}
+
+function resetPack() {
+  packIsOpen = false;
+  tearProgress.style.width = '0%';
+  packTopStrip.classList.remove('torn');
+  packWrapper.classList.remove('opening');
+  packWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  packWrapper.style.opacity = '1';
+  document.getElementById('pack-hint').style.opacity = '1';
+  document.getElementById('reveal-layer').classList.remove('active');
+}
+
+// ==================== CARD RENDERING & 3D HOLO ====================
+function buildCardHTML(card, isNew = false) {
+  const statsHTML = Object.entries(card.stats)
+    .map(([k, v]) => `<div class="stat-cell"><span>${k}</span><span>${v}</span></div>`)
+    .join('');
+
+  const artHTML = card.img
+    ? `<img src="${card.img}" alt="${card.name}">`
+    : `<div class="card-art-emoji">${card.emoji}</div>`;
+
+  return `
+    <div class="card-face rarity-${card.rarity}">
+      <div class="holo-layer"></div>
+      ${isNew ? '<div class="new-pill">НОВАЯ!</div>' : ''}
+      <div class="card-header">
+        <span class="card-num">${card.num}</span>
+        <span class="rarity-badge badge-${card.rarity}">${RARITY_LABELS[card.rarity]}</span>
+      </div>
+      <div class="card-art-box">${artHTML}</div>
+      <div class="card-name">${card.name}</div>
+      <div class="card-stats">${statsHTML}</div>
+    </div>
+  `;
+}
+
+function attachCard3D(cardEl) {
+  cardEl.onpointermove = (e) => {
+    const r = cardEl.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    const rotY = (x - 0.5) * 30;
+    const rotX = (0.5 - y) * 28;
+    cardEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    const holo = cardEl.querySelector('.holo-layer');
+    if (holo) {
+      holo.style.setProperty('--holo-x', `${x * 100}%`);
+      holo.style.setProperty('--holo-y', `${y * 100}%`);
+    }
+  };
+  cardEl.onpointerleave = () => {
+    cardEl.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  };
+}
+
+function showRevealCard(idx) {
+  const card = currentPackCards[idx];
+  const isNew = !state.collection[card.id];
+  state.collection[card.id] = (state.collection[card.id] || 0) + 1;
+  saveState();
+
+  document.getElementById('card-counter').textContent = `Карта ${idx + 1} из ${currentPackCards.length}`;
+  const cardEl = document.getElementById('reveal-card');
+  cardEl.classList.remove('pop-in');
+  void cardEl.offsetWidth;
+  cardEl.innerHTML = buildCardHTML(card, isNew);
+  cardEl.classList.add('pop-in');
+  attachCard3D(cardEl);
+
+  playRaritySound(card.rarity);
+  if (card.rarity === 'ultra') {
+    haptic.success();
+    spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#f0abfc', 65);
+  } else if (card.rarity === 'super') {
+    haptic.impact('heavy');
+    spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#fbbf24', 35);
+  } else {
+    haptic.impact('light');
+  }
+
+  const nextBtn = document.getElementById('next-card-btn');
+  nextBtn.textContent = idx === currentPackCards.length - 1 ? 'Готово! Открыть еще 📦' : 'Следующая карта →';
+}
+
+document.getElementById('next-card-btn').onclick = () => {
+  if (currentCardIdx < currentPackCards.length - 1) {
+    currentCardIdx++;
+    showRevealCard(currentCardIdx);
+  } else {
+    haptic.tick();
+    resetPack();
+  }
+};
+
+// ==================== ALBUM ====================
+function renderAlbum() {
+  const cards = CARDS_DB[currentSeriesId];
+  const owned = cards.filter(c => state.collection[c.id] > 0).length;
+  document.getElementById('album-progress').textContent = `Собрано в серии: ${owned} из ${cards.length}`;
+
+  const grid = document.getElementById('album-grid');
+  grid.innerHTML = '';
+  cards.forEach(c => {
+    const qty = state.collection[c.id] || 0;
+    const slot = document.createElement('div');
+    if (qty > 0) {
+      slot.className = `album-slot owned r-${c.rarity}`;
+      slot.innerHTML = `
+        <div class="slot-qty">x${qty}</div>
+        <div class="slot-emoji">${c.emoji}</div>
+        <div class="slot-name">${c.name}</div>
+      `;
+      slot.onclick = () => {
+        haptic.tick();
+        const modal = document.getElementById('inspect-modal');
+        const ic = document.getElementById('inspect-card');
+        ic.innerHTML = buildCardHTML(c, false);
+        attachCard3D(ic);
+        modal.classList.add('active');
+      };
+    } else {
+      slot.className = 'album-slot';
+      slot.innerHTML = `<div class="slot-locked">?</div><div class="slot-name" style="opacity:0.4">${c.num}</div>`;
+    }
+    grid.appendChild(slot);
+  });
+}
+
+document.getElementById('close-modal-btn').onclick = () => {
+  document.getElementById('inspect-modal').classList.remove('active');
+};
+
+// ==================== NAVIGATION ====================
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.onclick = () => {
+    haptic.tick();
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + tab).classList.add('active');
+    if (tab === 'album') renderAlbum();
+  };
+});
+
+// ==================== PARTICLES CANVAS ====================
+const canvas = document.getElementById('fx-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function spawnParticles(x, y, color, count) {
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2 + Math.random() * 7;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2,
+      size: 3 + Math.random() * 5,
+      color,
+      life: 1
+    });
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.18;
+    p.life -= 0.022;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ==================== START ====================
+updateTopStats();
+renderSeriesTabs('pack-series-tabs', updatePackVisual);
+renderSeriesTabs('album-series-tabs', renderAlbum);
+updatePackVisual();
+</script>
+</body>
+</html>
