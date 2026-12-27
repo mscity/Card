@@ -340,6 +340,7 @@ body::before {
   align-items: center;
   justify-content: center;
   perspective: 1200px;
+  touch-action: none;
 }
 
 .card-3d {
@@ -347,11 +348,13 @@ body::before {
   height: 378px;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
+  touch-action: none;
 }
 .card-3d.tilting {
-  transition: transform 0.08s ease-out;
+  transition: none;
 }
 .card-3d.flipped-back {
   transform: rotateY(180deg);
@@ -366,9 +369,16 @@ body::before {
   overflow: hidden;
 }
 
+/* Fix iOS WebKit Z-fighting between front and back faces */
+.card-face {
+  transform: rotateY(0deg) translateZ(2px);
+  -webkit-transform: rotateY(0deg) translateZ(2px);
+}
+
 /* CARD BACK (Inspired by iconic yellow shell-pattern card back!) */
 .card-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(2px);
+  -webkit-transform: rotateY(180deg) translateZ(2px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1198,7 +1208,31 @@ const haptic = {
   tick() { try { tg?.HapticFeedback?.selectionChanged(); } catch (e) {} },
   impact(s = 'medium') { try { tg?.HapticFeedback?.impactOccurred(s); } catch (e) {} },
   success() { try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {} },
-  error() { try { tg?.HapticFeedback?.notificationOccurred('error'); } catch (e) {} }
+  error() { try { tg?.HapticFeedback?.notificationOccurred('error'); } catch (e) {} },
+  tearStep() {
+    try { tg?.HapticFeedback?.impactOccurred('rigid'); } catch (e) {}
+  },
+  ripBurst() {
+    try {
+      tg?.HapticFeedback?.impactOccurred('heavy');
+      setTimeout(() => tg?.HapticFeedback?.impactOccurred('rigid'), 65);
+      setTimeout(() => tg?.HapticFeedback?.impactOccurred('heavy'), 135);
+    } catch (e) {}
+  },
+  ultraBurst() {
+    try {
+      tg?.HapticFeedback?.impactOccurred('heavy');
+      setTimeout(() => tg?.HapticFeedback?.impactOccurred('rigid'), 75);
+      setTimeout(() => tg?.HapticFeedback?.impactOccurred('heavy'), 155);
+      setTimeout(() => tg?.HapticFeedback?.notificationOccurred('success'), 240);
+    } catch (e) {}
+  },
+  superBurst() {
+    try {
+      tg?.HapticFeedback?.impactOccurred('heavy');
+      setTimeout(() => tg?.HapticFeedback?.impactOccurred('medium'), 85);
+    } catch (e) {}
+  }
 };
 
 // ==================== WEB AUDIO SYNTH ====================
@@ -1624,7 +1658,7 @@ packCanvas.addEventListener('pointermove', e => {
     flapMesh.rotation.set(0, tearPct * 0.5, -tearPct * 0.42);
     const step = Math.floor(tearPct * 10);
     if (step > lastTickStep) {
-      lastTickStep = step; haptic.tick(); playTearTick();
+      lastTickStep = step; haptic.tearStep(); playTearTick();
       spawnParticles(e.clientX, e.clientY, '#fde047', 4);
     }
     if (tearPct >= 1) { isTearing = false; openPack(); }
@@ -1721,7 +1755,7 @@ function openPack() {
   currentPackCards = generatePack(currentSeriesId, currentTier);
   currentCardIdx = 0;
 
-  haptic.impact('heavy'); playBoom();
+  haptic.ripBurst(); playBoom();
   document.getElementById('god-rays').classList.add('burst');
   document.getElementById('pack-hint').style.opacity = '0';
   document.getElementById('sub-tip').style.opacity = '0';
@@ -1803,30 +1837,50 @@ function buildTwoSidedCardHTML(card, seriesId, isNew = false, showTapHint = true
 }
 
 function attachCardTilt(cardEl, onTap) {
+  let dragging = false;
   let moved = false;
-  cardEl.onpointerdown = () => { moved = false; };
+  let startX = 0, startY = 0;
+  let lastZone = -1;
+
+  cardEl.onpointerdown = e => {
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    lastZone = -1;
+    try { cardEl.setPointerCapture(e.pointerId); } catch (err) {}
+  };
+
   cardEl.onpointermove = e => {
-    if (cardEl.classList.contains('flipped-back')) return;
-    moved = true;
+    if (!dragging || cardEl.classList.contains('flipped-back')) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) moved = true;
     cardEl.classList.add('tilting');
     const r = cardEl.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    cardEl.style.transform = `rotateX(${(0.5 - y) * 30}deg) rotateY(${(x - 0.5) * 32}deg)`;
+    const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    cardEl.style.transform = `rotateX(${(0.5 - y) * 34}deg) rotateY(${(x - 0.5) * 36}deg)`;
     const holo = cardEl.querySelector('.holo-layer');
     const spk = cardEl.querySelector('.sparkle-layer');
     if (holo) { holo.style.setProperty('--hx', `${x * 100}%`); holo.style.setProperty('--hy', `${y * 100}%`); }
     if (spk) { spk.style.setProperty('--hx', `${x * 100}%`); spk.style.setProperty('--hy', `${y * 100}%`); }
+
+    const zone = Math.floor(x * 4);
+    if (moved && zone !== lastZone) {
+      lastZone = zone;
+      haptic.tick();
+    }
   };
-  cardEl.onpointerup = () => {
+
+  const endDrag = e => {
+    if (!dragging) return;
+    dragging = false;
     cardEl.classList.remove('tilting');
     if (!cardEl.classList.contains('flipped-back')) cardEl.style.transform = '';
     if (!moved && onTap) onTap();
   };
-  cardEl.onpointerleave = () => {
-    cardEl.classList.remove('tilting');
-    if (!cardEl.classList.contains('flipped-back')) cardEl.style.transform = '';
-  };
+
+  cardEl.onpointerup = endDrag;
+  cardEl.onpointercancel = endDrag;
 }
 
 function showRevealCard(idx) {
@@ -1866,14 +1920,16 @@ function flipCurrentCard() {
 
   playRaritySound(card.rarity);
   if (card.rarity === 'ultra') {
-    haptic.success();
+    haptic.ultraBurst();
     spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#f0abfc', 65);
     spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#fde047', 40);
   } else if (card.rarity === 'super') {
-    haptic.impact('heavy');
+    haptic.superBurst();
     spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#fbbf24', 36);
+  } else if (card.rarity === 'rare') {
+    haptic.impact('rigid');
   } else {
-    haptic.impact('light');
+    haptic.impact('medium');
   }
 
   document.getElementById('reveal-hint').textContent = 'Крути карту пальцем, чтобы увидеть голограмму!';
