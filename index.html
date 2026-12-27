@@ -353,8 +353,8 @@ body::before {
 }
 
 .card-stack {
-  width: 266px;
-  height: 378px;
+  width: 254px;
+  height: 396px;
   position: relative;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
@@ -387,8 +387,8 @@ body::before {
 }
 
 .card-3d {
-  width: 266px;
-  height: 378px;
+  width: 254px;
+  height: 396px;
   position: relative;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
@@ -411,31 +411,71 @@ body::before {
 .card-face {
   transform: rotateY(0deg) translateZ(2px);
   -webkit-transform: rotateY(0deg) translateZ(2px);
-  padding: 11px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(165deg, #1b243b, #0c1220);
-  border: 3.5px solid var(--common);
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.72);
+  /* Realistic metallic silver/steel outer frame */
+  background:
+    linear-gradient(135deg, #e2e8f0 0%, #94a3b8 28%, #f8fafc 50%, #64748b 74%, #cbd5e1 100%);
+  border: 1.5px solid rgba(255,255,255,0.65);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.78),
+    inset 0 1px 2px rgba(255,255,255,0.85),
+    inset 0 -2px 4px rgba(0,0,0,0.45);
 }
-.card-face.full-scan { padding: 0; background: #000; }
-.card-face.full-scan .scan-full-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-inner-plate {
+  flex: 1;
+  border-radius: 11px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 6px),
+    linear-gradient(165deg, #1e293b 0%, #0f172a 55%, #090d16 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.22), inset 0 4px 12px rgba(0,0,0,0.6);
+}
+
+/* Specular metallic light sweep on ALL cards */
+.metal-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 44%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 74%
+  );
+  background-size: 240% 240%;
+  background-position: var(--hx, 50%) var(--hy, 50%);
+  mix-blend-mode: overlay;
+}
+
+.card-face.full-scan { padding: 6px; }
+.card-face.full-scan .scan-full-img {
+  width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3);
+}
 .card-face.full-scan .scan-overlay-bar {
-  position: absolute; top: 8px; left: 8px; right: 8px;
+  position: absolute; top: 12px; left: 12px; right: 12px;
   display: flex; justify-content: space-between; z-index: 7;
 }
 
 .card-face.rarity-rare {
-  border-color: var(--rare);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.5), 0 20px 42px rgba(0,0,0,0.75);
+  background: linear-gradient(135deg, #bae6fd 0%, #0284c7 30%, #e0f2fe 52%, #0369a1 76%, #7dd3fc 100%);
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.55), 0 22px 48px rgba(0,0,0,0.78), inset 0 1px 2px rgba(255,255,255,0.9);
 }
 .card-face.rarity-super {
-  border-color: var(--super);
-  box-shadow: 0 0 32px rgba(251, 191, 36, 0.65), 0 20px 42px rgba(0,0,0,0.75);
+  background: linear-gradient(135deg, #fef08a 0%, #d97706 28%, #ffffff 50%, #b45309 74%, #fde047 100%);
+  box-shadow: 0 0 34px rgba(251, 191, 36, 0.68), 0 22px 48px rgba(0,0,0,0.78), inset 0 1px 2px rgba(255,255,255,0.95);
 }
 .card-face.rarity-ultra {
-  border-color: var(--ultra);
-  box-shadow: 0 0 44px rgba(232, 121, 249, 0.85), 0 20px 42px rgba(0,0,0,0.8);
+  background: linear-gradient(135deg, #f5d0fe 0%, #a855f7 25%, #fde047 48%, #38bdf8 72%, #f472b6 100%);
+  box-shadow: 0 0 46px rgba(232, 121, 249, 0.85), 0 22px 48px rgba(0,0,0,0.82), inset 0 1px 2px rgba(255,255,255,0.95);
 }
 
 /* Card Back for Album 3D Inspector */
@@ -1391,8 +1431,8 @@ const flapMesh = new THREE.Mesh(flapGeo, packMaterials);
 packGroup.add(bodyMesh); packGroup.add(flapMesh);
 
 const innerCardMesh = new THREE.Mesh(
-  new THREE.BoxGeometry(1.72, 2.45, 0.04),
-  new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.65, metalness: 0.6, roughness: 0.2 })
+  new THREE.BoxGeometry(1.52, 2.38, 0.02),
+  new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0xfbbf24, emissiveIntensity: 0.35, metalness: 0.85, roughness: 0.18 })
 );
 innerCardMesh.visible = false; packGroup.add(innerCardMesh);
 
@@ -1488,11 +1528,18 @@ function render3DLoop() {
     packGroup.position.y = Math.sin(t * 2.1) * 0.08 + 0.08;
   } else if (isOpeningAnim) {
     openAnimTime += 0.025;
-    flapMesh.position.x += 0.14; flapMesh.position.y += 0.12; flapMesh.position.z += 0.08;
-    flapMesh.rotation.z -= 0.11; flapMesh.rotation.x += 0.08;
-    innerCardMesh.position.y = Math.min(1.55, innerCardMesh.position.y + 0.09);
-    innerCardMesh.rotation.y = Math.sin(openAnimTime * 5) * 0.25;
-    if (openAnimTime > 0.45) packGroup.position.y -= 0.11;
+    // Straighten pack to face camera cleanly during emergence so card never clips front foil
+    packGroup.rotation.x += (0 - packGroup.rotation.x) * 0.22;
+    packGroup.rotation.y += (0 - packGroup.rotation.y) * 0.22;
+    // Flap flies cleanly up and right
+    flapMesh.position.x += 0.14; flapMesh.position.y += 0.13; flapMesh.position.z += 0.06;
+    flapMesh.rotation.z -= 0.11; flapMesh.rotation.x += 0.07;
+    // Card slides straight UP out of the top slit without rotating inside the pack
+    innerCardMesh.rotation.set(0, 0, 0);
+    innerCardMesh.position.z = -0.02;
+    innerCardMesh.position.y = Math.min(1.65, innerCardMesh.position.y + 0.095);
+    // Body slides down smoothly
+    if (openAnimTime > 0.28) bodyMesh.position.y -= 0.12;
   }
   rimGold.position.x = -3.5 + Math.sin(t * 1.3) * 1.5;
   rimWhite.position.y = -1.2 + Math.cos(t * 1.5) * 1.5;
@@ -1570,7 +1617,7 @@ function openPack() {
   document.getElementById('pack-footer').style.pointerEvents = 'none';
   document.getElementById('stamina-bar').style.opacity = '0';
 
-  innerCardMesh.visible = true; innerCardMesh.position.set(0, -0.1, 0);
+  innerCardMesh.visible = true; innerCardMesh.position.set(0, -0.25, -0.02); innerCardMesh.rotation.set(0, 0, 0); bodyMesh.position.set(0, 0, 0);
   spawnParticles(window.innerWidth / 2, window.innerHeight / 2 - 50, '#fde047', 42);
   spawnParticles(window.innerWidth / 2, window.innerHeight / 2 - 50, '#38bdf8', 26);
 
@@ -1587,6 +1634,7 @@ function buildFrontCardHTML(card, isNew) {
     return `
       <div class="card-side card-face full-scan rarity-${card.rarity}">
         <img class="scan-full-img" src="${card.img}" alt="${card.name}">
+        <div class="metal-gloss"></div>
         <div class="holo-layer"></div>
         <div class="sparkle-layer"></div>
         ${isNew ? '<div class="new-pill">НОВАЯ!</div>' : ''}
@@ -1597,20 +1645,28 @@ function buildFrontCardHTML(card, isNew) {
       </div>
     `;
   }
-  const statsHTML = Object.entries(card.stats || { 'Сила': 85, 'Уровень': 90 })
+  const statsObj = card.stats || { 'Сила': 85, 'Уровень': 90 };
+  const powerVal = Math.max(...Object.values(statsObj));
+  const statsHTML = Object.entries(statsObj)
     .map(([k, v]) => `<div class="stat-cell"><span>${k}</span><span>${v}</span></div>`).join('');
   return `
     <div class="card-side card-face rarity-${card.rarity}">
-      <div class="holo-layer"></div>
-      <div class="sparkle-layer"></div>
-      ${isNew ? '<div class="new-pill">НОВАЯ!</div>' : ''}
-      <div class="card-header">
-        <span class="card-num">${card.num}</span>
-        <span class="rarity-badge badge-${card.rarity}">${RARITY_INFO[card.rarity].label}</span>
+      <div class="card-inner-plate">
+        <div class="metal-gloss"></div>
+        <div class="holo-layer"></div>
+        <div class="sparkle-layer"></div>
+        ${isNew ? '<div class="new-pill">НОВАЯ!</div>' : ''}
+        <div class="card-header">
+          <span class="card-num">${card.num}</span>
+          <span class="rarity-badge badge-${card.rarity}">${RARITY_INFO[card.rarity].label}</span>
+        </div>
+        <div class="card-art-box" style="background:${card.bg || '#1e293b'};box-shadow:inset 0 0 0 2px rgba(255,255,255,0.28);"><div class="card-art-emoji">${card.emoji || '🃏'}</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;z-index:3;padding:0 2px;">
+          <div class="card-name" style="margin:0;text-align:left;font-size:15.5px;">${card.name}</div>
+          <div style="font-size:12px;font-weight:900;color:#fde047;background:rgba(0,0,0,0.55);padding:2px 7px;border-radius:6px;border:1px solid rgba(253,224,71,0.35);">⚡${powerVal}</div>
+        </div>
+        <div class="card-stats">${statsHTML}</div>
       </div>
-      <div class="card-art-box" style="background:${card.bg || '#1e293b'}"><div class="card-art-emoji">${card.emoji || '🃏'}</div></div>
-      <div class="card-name">${card.name}</div>
-      <div class="card-stats">${statsHTML}</div>
     </div>
   `;
 }
@@ -1706,10 +1762,10 @@ function attachFlickAndHolo(cardEl, idx) {
     const r = cardEl.getBoundingClientRect();
     const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
     const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-    const holo = cardEl.querySelector('.holo-layer');
-    const spk = cardEl.querySelector('.sparkle-layer');
+    const holo = cardEl.querySelector('.holo-layer'), spk = cardEl.querySelector('.sparkle-layer'), gls = cardEl.querySelector('.metal-gloss');
     if (holo) { holo.style.setProperty('--hx', `${nx * 100}%`); holo.style.setProperty('--hy', `${ny * 100}%`); }
     if (spk) { spk.style.setProperty('--hx', `${nx * 100}%`); spk.style.setProperty('--hy', `${ny * 100}%`); }
+    if (gls) { gls.style.setProperty('--hx', `${nx * 100}%`); gls.style.setProperty('--hy', `${ny * 100}%`); }
 
     // Combine 3D tilt + physical card drag
     const rotY = (nx - 0.5) * 26 + dx * 0.06;
@@ -1819,7 +1875,7 @@ document.getElementById('sum-done-btn').onclick = () => {
 
 function resetPack() {
   packIsOpen = false; isOpeningAnim = false; tearPct = 0;
-  flapMesh.position.set(0, 0, 0); flapMesh.rotation.set(0, 0, 0);
+  flapMesh.position.set(0, 0, 0); flapMesh.rotation.set(0, 0, 0); bodyMesh.position.set(0, 0, 0);
   packGroup.position.set(0, 0.08, 0); innerCardMesh.visible = false;
   document.getElementById('god-rays').classList.remove('burst');
   document.getElementById('pack-hint').style.opacity = '1';
@@ -1849,9 +1905,10 @@ function openInspectModal(card, seriesId) {
     const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
     const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
     ic.style.transform = `rotateX(${(0.5 - y) * 34}deg) rotateY(${(x - 0.5) * 36}deg)`;
-    const holo = ic.querySelector('.holo-layer'), spk = ic.querySelector('.sparkle-layer');
+    const holo = ic.querySelector('.holo-layer'), spk = ic.querySelector('.sparkle-layer'), gls = ic.querySelector('.metal-gloss');
     if (holo) { holo.style.setProperty('--hx', `${x * 100}%`); holo.style.setProperty('--hy', `${y * 100}%`); }
     if (spk) { spk.style.setProperty('--hx', `${x * 100}%`); spk.style.setProperty('--hy', `${y * 100}%`); }
+    if (gls) { gls.style.setProperty('--hx', `${x * 100}%`); gls.style.setProperty('--hy', `${y * 100}%`); }
   };
   const stop = () => { dragging = false; ic.classList.remove('tilting'); if (!ic.classList.contains('flipped-back')) ic.style.transform = ''; };
   ic.onpointerup = stop; ic.onpointercancel = stop;
